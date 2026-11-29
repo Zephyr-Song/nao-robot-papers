@@ -1,5 +1,7 @@
 # NAO Robot 论文库 — CCF A 类精选与机器人主持研究
 
+> **配套研究项目**：[Zephyr-Song/revocable-facilitation](https://github.com/Zephyr-Song/revocable-facilitation) — 本论文库中的论文已按 RFA 项目需求做深度精读与需求映射（见项目仓库 `01-reading/` 与第六节映射表）。
+
 面向 **Revocable Facilitation Authority（RFA）** 项目（目标：UIST 2027）的精选论文库。
 收录标准：
 
