@@ -1,146 +1,143 @@
-# NAO Robot 论文库 — CCF A 类精选与机器人主持研究
+# NAO Robot × CCF-A 精选论文库（Top 10）
 
-> **配套研究项目**：[Zephyr-Song/revocable-facilitation](https://github.com/Zephyr-Song/revocable-facilitation) — 本论文库中的论文已按 RFA 项目需求做深度精读与需求映射（见项目仓库 `01-reading/` 与第六节映射表）。
+> 面向 **Revocable Facilitation Authority (RFA)** 项目，目标投稿 **UIST 2027**。
+> 配套研究仓库：[Zephyr-Song/revocable-facilitation](https://github.com/Zephyr-Song/revocable-facilitation)
+> 逐篇深度解读：[analysis/](analysis/) · 精选数据：[data/papers_ccfa_top10.json](data/papers_ccfa_top10.json)
 
-面向 **Revocable Facilitation Authority（RFA）** 项目（目标：UIST 2027）的精选论文库。
-收录标准：
+## 收录标准（2026-11-29 收紧）
 
-1. **NAO 机器人**直接参与的实证研究（优先）；
-2. **机器人主持 / 群体引导 / 会话管理**相关研究（即使平台不是 NAO）；
-3. 优先 CCF A 类会议（CHI / UIST / CSCW），其次 CCF B、CORE A 与高相关会议；
-4. 含公开代码 / 数据集的工作单独标注。
+此前用 Semantic Scholar 采集的 3218 篇原始命中、199 篇 core 集已**全部删除**——它们混入大量 HRI / IROS / RO-MAN / THRI / Frontiers 等非 CCF-A 论文，与 UIST 2027 目标不匹配。
 
-> 等级标注以 CCF 推荐目录为准，建议投稿前自行核对最新版目录。
-> 带 🎯 的条目与 RFA 项目（可撤销促进权威 / 匿名拒绝界面）直接相关。
+现在只保留 **10 篇**，满足两条硬标准：
 
----
+1. **必须是 CCF-A 会议论文**：CHI / CSCW / UIST（PACM HCI 的 CSCW 专刊计入 CSCW）；
+2. **必须与本研究强相关**：NAO 平台直接相关，或命中「机器人在群体中的干预 / 授权 / 匿名 / 关注管理」主题。
 
-## 一、CCF A 类会议与期刊
-
-### CHI
-
-- **[CHI '16] Why That Nao? How Humans Adapt to a Conventional Humanoid Robot in Taking Turns-at-Talk**
-  Pelikan & Broth · [DOI](https://doi.org/10.1145/2858036.2858478)
-  多模态会话分析经典（被引 180+）：人类如何适应 NAO 的有限感知能力进行话轮转换。对 RFA 的启示：**干预时机的"可接入性"设计**必须考虑话轮转换的自然间隙。🎯
-
-- **[CHI '22] Embodied Geometric Reasoning with a Robot: The Impact of Robot Gestures on Student Reasoning about Geometrical Conjectures**
-  Michaelis & Di Canio · [DOI](https://doi.org/10.1145/3491102.3517556)
-  NAO 动态手势 vs 节拍手势：具身手势提升学习感知但未提升推理正确率。启示：机器人非言语行为的收益存在边界。🎯
-
-### CSCW（PACM HCI）
-
-- **[CSCW '20] Robots in Groups and Teams: History and Future Directions of Group HRI**
-  Strohkorb Sebo, Stoll, Scassellati & Jung · [DOI](https://doi.org/10.1145/3415232)（待核对）
-  Group HRI 领域奠基性综述：界定"机器人在群体中的角色"分类。RFA 相关工作的定位必引。🎯
-
-- **[CSCW '13] PARO Robot Affects Diverse Interaction Modalities in Group Sensory Therapy for Older Adults with Dementia**
-  Šabanović, Bennett, Chang & Huber · [DOI](https://doi.org/10.1145/2493432)（待核对）
-  CSCW 早期群体机器人实证：一个机器人如何改变群体交互模态。
-
-### UIST
-
-- **[UIST '26] Eliciting Empathetic Expression Through Robot-Initiated Touch in Companion Scenarios**
-  Jin, Wang, Yang, Ma et al. · [DOI](https://doi.org/10.1145/3830398.3830695)
-  UIST 机器人研究范式样本：elicitation study 产出 24 种触摸手势设计空间 → WoZ 验证。NAO 出现于陪伴形态之一。**这是 RFA 走 UIST 路线的结构模板**。🎯
-
-### UbiComp / 其他 A 类期刊
-
-- **[THRI 2026] Amplifying the Good, Muting the Bad: A Social Amplifier Model of Embodied Role Adaptation in Human-Robot Interaction**
-  Liu & Rau（清华大学）· ACM Trans. on Human-Robot Interaction
-  NAO 在模糊视频判别任务中动态切换角色；64 人被试内设计、512 次交互。**中国机构的群体 NAO 实证标杆**。🎯
+所有 DOI 已通过 ACM Digital Library 核实。被引数不再作为筛选依据。
 
 ---
 
-## 二、机器人主持与群体引导（跨会议核心线）
+## 一、Top 10 一览表
 
-- **[HRI '26] Opportunities to Talk, Negotiate, and Laugh: Robot Behaviors That Shape Repeated Interactions in Groups of Older Adults**
-  Gillet, Zhang, McMillan, Salomons & Leite · [PDF](https://sarahgillet.com/assets/pdf/full_paper_id_p9450.pdf)
-  Furhat 引导者 + Misty 猜词者的双机器人设计；34 名老人、3 次重复交互；EMCA 混合分析。**引导者机器人 gaze + 言语支持的行为学**，与 RFA 的干预方式高度同构。🎯
-
-- **[ROMAN '24] Let's Move On: Topic Change in Robot-Facilitated Group Discussions**
-  Hadjiantonis, Gillet, Vázquez, Leite & Dogan · [arXiv](https://arxiv.org/abs/2504.02123) · [数据集](https://github.com/ghadj/topic-change-robot-discussions-data-2024) 📦
-  ML + 声学/体态特征预测话题切换时机，优于规则法；声学特征单独即可。**RFA 干预时机模块的现成 baseline + 公开数据集**。🎯
-
-- **[ICMI '19] A Multimodal Robot-Driven Meeting Facilitation System for Group Decision-Making Sessions**
-  Shamekhi & Bickmore（Northeastern）· [DOI](https://doi.org/10.1145/3340555.3353756)
-  20 组（N=40）组间实验：机器人会议引导者执行议程/时间/参与平衡。**最早的机器人引导者系统化实证之一**。🎯
-
-- **[HAI '23] Co-Designing with a Social Robot Facilitator: Effects of Robot Mood Expression on Human Group Dynamics**
-  de Rooij, van den Broek, Bouw & de Wit · [DOI](https://doi.org/10.1145/3623809.3623820) · [补充材料](https://dl.acm.org/doi/10.1145/3623809.3623820) 📦
-  N=98：机器人情绪表达通过感知效价影响群体合作与冲突。**附带完整的机器人引导协议，可借鉴到 RFA 的干预协议设计**。🎯
-
-- **[Front. Robot. AI 2021] Brainstorming With a Social Robot Facilitator: Better Than Human Facilitation Due to Reduced Evaluation Apprehension?**
-  Geerts, de Wit & de Rooij · [链接](https://doi.org/10.3389/frobt.2021.736483)（待核对）
-  机器人引导头脑风暴：评价忧虑降低假说。RFA 的"降低发言门槛"叙事的直接前作。🎯
-
-- **[HRI '17] Robot Moderation of a Collaborative Game: Towards Socially Assistive Robotics in Group Interactions**
-  Short & Matarić · 机器人主持协作游戏的早期工作。🎯
-
-- **[HRI '16] Improving Human-Human Collaboration Between Children with a Social Robot**
-  Strohkorb, Fukuto, Warren, Taylor, Berry & Scassellati · 机器人引导儿童协作。
-
-- **[CSCW '19] Micbot: A Peripheral Robotic Object to Shape Conversational Dynamics and Team Performance**
-  Tennent, Shen & Jung · [DOI](https://doi.org/10.1145/3359170)（待核对）
-  外周机器人物件调节会话动态——RFA"低侵入干预"设计的对照视角。🎯
+| # | 会议 | 年份 | NAO | 与 RFA | 论文 | 一句话价值 |
+|---|---|---|---|---|---|---|
+| 1 | CHI | 2016 | ✅ | core | [Why That Nao?](#1) | NAO 话轮转换：干预必须落在转换相关位置 |
+| 2 | CHI | 2025 | — | core | [Observe, Ask, Intervene](#2) | 干预前先询问：与 RFA 授权门控同构的最近先例 |
+| 3 | CSCW | 2024 | — | core | [Conversational Agents…WhatsApp](#3) | 群体审议中「需要匿名」的直接 CCF-A 证据 |
+| 4 | CSCW | 2020 | — | core | [Robots in Groups and Teams](#4) | 群体 HRI 角色分类综述，定位必引 |
+| 5 | UIST | 2026 | ✅ | high | [Eliciting Empathetic…Touch](#5) | UIST 结构模板：设计空间 → WoZ 验证 |
+| 6 | UIST | 2026 | — | high | [ChatMuse](#6) | 主动式 AI 支持群体对话，UIST 认可方向 |
+| 7 | CHI | 2026 | — | high | [When We're Looking at the Robot](#7) | 机器人调解社交须「知道何时退出」+ consent |
+| 8 | CSCW | 2024 | — | high | [Dittos](#8) | 授权代表与问责：授权必须可撤回 |
+| 9 | CHI | 2022 | ✅ | medium | [Embodied Geometric Reasoning](#9) | NAO 手势收益有边界，支撑行为白名单 |
+| 10 | CHI | 2026 | ✅ | medium | [Affective and Cognitive Feedback](#10) | NAO 真机 4×2 混合设计，方法参照 |
 
 ---
 
-## 三、IROS / Humanoids / ICCV：LLM 与 NAO（含开源代码）
+## 二、逐篇精读索引
 
-- **[IROS '24] To Help or Not to Help: LLM-based Attentive Support for Human-Robot Group Interactions**
-  Tanneberg et al.（Honda Research Institute Europe）· [arXiv](https://arxiv.org/abs/2403.12533) · [代码](https://github.com/HRI-EU/AttentiveSupport) 📦
-  "何时出手 / 何时沉默"的 LLM 函数调用架构（物理辅助场景）。**RFA 的指定复现起点**。🎯
+完整精读见 [`analysis/`](analysis/)，每篇按统一结构：出处 → RQ → 方法 → 发现 → 对 RFA 的价值 → 差异点。
 
-- **[ICCVW '25] LLMs as NAO Robot 3D Motion Planners**
-  Catalini, Salici et al.（Univ. of Modena）· [IEEE](https://ieeexplore.ieee.org/document/11375710) · [代码](https://github.com/iot-unimore/llm-nao-motion) 📦
-  七个 LLM 零/单样本生成 NAO 3D 关节角序列；50+ 人盲测。LLM 生成动作可行性的实证。
+### <a id="1"></a>1. Pelikan & Broth, CHI '16 — Why That Nao?
 
-- **[Humanoids 2024] Real-Time Imitation of Human Head Motions, Blinks and Emotions by NAO Robot: A Closed-Loop Approach**
-  Rayati et al. · [代码](https://github.com/dingdingding60/Humanoids2024HRI) 📦
-  NAO 闭环模仿人类头部运动 / 眨眼 / 情绪，群体对话中的主动发言人跟踪。
+- **DOI**：[10.1145/2858036.2858478](https://doi.org/10.1145/2858036.2858478) · CHI '16, pp. 4921–4932
+- **RQ**：人类如何适应常规人形机器人进行话轮转换？
+- **方法**：NAO 猜谜游戏的多模态会话分析（EMCA）。
+- **发现**：被试快速适配话轮设计，但话轮协调全程困难（重叠、长沉默）；提出两条编程策略——在转换相关位置保持可接收、让言语行动条件性地要求回应。
+- **🎯 对 RFA**：named prompt 必须设计成「如果你愿意…」的条件性邀请；干预必须落在话轮转换间隙。
+- **差异**：只研究话轮结构，不研究「谁授权机器人插话」，无个体拒绝。
+
+### <a id="2"></a>2. Houtti et al., CHI '25 — Observe, Ask, Intervene
+
+- **DOI**：[10.1145/3706598.3713838](https://doi.org/10.1145/3706598.3713838) · CHI '25, Article 709
+- **RQ**：如何设计 AI agent 改善会议包容性？
+- **方法**：9 场 ideation → virtual co-host 原型 → 形成性实验（n=68，12 组，18 访谈）。
+- **发现**：参与者偏好「先问再干预」的 OAI 框架胜过完全自主干预；但会合理化掉 agent 的批评。
+- **🎯 对 RFA**：与授权门控同构的最近先例。RFA 把 OAI 的「ask」升级为可撤销、可个体否决的确定性权限协议。
+- **差异**：授权是静态设计偏好，不是运行时可撤销的权利；无匿名拒绝、无挑战/恢复、无实体 gaze。
+
+### <a id="3"></a>3. Agarwal et al., CSCW '24 — Conversational Agents to Facilitate Deliberation
+
+- **DOI**：[10.1145/3687030](https://doi.org/10.1145/3687030) · PACM HCI 8(CSCW2), Article 491
+- **RQ**：对话 agent 能否促进 WhatsApp 群对有害内容的审议？
+- **方法**：21 名用户访谈 + design probe。
+- **发现**：参与者明确表达「需要匿名」；欣赏 agent 中立性；点出「隐私 vs 群体动态」张力。
+- **🎯 对 RFA**：匿名拒绝界面的 CCF-A 理论正当性；「privacy vs group dynamics」正是 RFA 的核心 RQ。
+- **差异**：纯文本群聊、无具身机器人；匿名是总体设计而非针对机器人关注的个体拒绝权。
+
+### <a id="4"></a>4. Strohkorb Sebo et al., CSCW '20 — Robots in Groups and Teams
+
+- **DOI**：[10.1145/3415247](https://doi.org/10.1145/3415247) · PACM HCI 4(CSCW2)
+- **类型**：群体 HRI 系统性文献综述。
+- **发现**：界定机器人角色分类；非言语行为/人格的微小变化显著影响群体行为。
+- **🎯 对 RFA**：Related Work 定位必引。**注意：旧 README 误写为 10.1145/3415232，已更正。**
+- **差异**：描述性角色分类，无规范性授权模型。
+
+### <a id="5"></a>5. Jin et al., UIST '26 — Eliciting Empathetic Expression Through Robot-Initiated Touch
+
+- **DOI**：[10.1145/3830398.3830695](https://doi.org/10.1145/3830398.3830695) · UIST '26
+- **方法**：pilot 筛选形态 → elicitation（4 情绪，产出 24 种触摸手势）→ 虚拟环境 WoZ。NAO 出现在偏好手势中。
+- **🎯 对 RFA**：**UIST 路线结构模板**——先产出可命名设计工件，再用户研究验证。
+- **差异**：关心主动亲密接触，不关心公共关注分配/拒绝权；虚拟验证非真机。
+
+### <a id="6"></a>6. Zhou et al., UIST '26 — ChatMuse
+
+- **DOI**：[10.1145/3830398.3830487](https://doi.org/10.1145/3830398.3830487) · UIST '26, Article 122
+- **方法**：MR 主动式辅助 agent；within-subject + focus groups（6 组，N=18）。
+- **发现**：7 项关键收益；信息面板置于对话者头顶上方不遮挡面部。
+- **🎯 对 RFA**：证明 proactive agent 支持群体对话是 UIST 认可方向。RFA 差异：干预对象从「被支持的个体」变为「群体的关注分配权」，用实体机器人而非 MR 头显。
+- **差异**：单向 assistive，无群体协商、无拒绝/撤销。
+
+### <a id="7"></a>7. Guo et al., CHI '26 — "When We're Looking at the Robot, We See Each Other"
+
+- **DOI**：[10.1145/3772318.3791832](https://doi.org/10.1145/3772318.3791832) · CHI '26, Article 1291
+- **方法**：MirrorBot（带自适应镜面移动机器人）vs 纯镜面 vs 混合 vs 对照；4 条件 + 访谈。
+- **发现**：机器人微妙重定向目光促进陌生人眼神接触；明确设计含义「Knowing When to Withdraw」「Facilitating Rather Than Performing」；玩味互动需要 framing、consent、alternatives。
+- **🎯 对 RFA**：CHI '26 最近邻，直接呼应 RFA 的「拒绝后静默低头、群体不可见」与撤回权。Design implications 必引。
+- **差异**：公共破冰场景，consent 是事前 framing 而非运行中可撤销权利；无匿名拒绝界面。
+
+### <a id="8"></a>8. Leong et al., CSCW '24 — Dittos
+
+- **DOI**：[10.1145/3687033](https://doi.org/10.1145/3687033) · PACM HCI 8(CSCW2), Article 494
+- **方法**：焦点小组（n=24）+ WoZ（10 组，n=39），对比 Ditto / Delegate。
+- **发现**：识别代表參会的场合与社会可接受性；暴露社交礼仪、职业声誉、问责风险。
+- **🎯 对 RFA**：支撑「agent 权威来自委托且伴随问责 → 授权必须可撤回」。
+- **差异**：一次性委托，非会议中持续可协商的权限；无群体共同授权、无匿名拒绝。
+
+### <a id="9"></a>9. Michaelis & Di Canio, CHI '22 — Embodied Geometric Reasoning with a Robot
+
+- **DOI**：[10.1145/3491102.3517556](https://doi.org/10.1145/3491102.3517556) · CHI '22
+- **方法**：NAO 动态手势 vs 节拍手势，学生几何推理。
+- **发现**：具身手势提升学习感知但未提升推理正确率。
+- **🎯 对 RFA**：NAO 具身行为收益有边界 → 支撑行为白名单（仅 TTS + 中性注视）的克制设计。
+- **差异**：一对一教育，无关注分配/权限。
+
+### <a id="10"></a>10. Kim et al., CHI '26 — Affective and Cognitive Feedback from a Robot
+
+- **DOI**：[10.1145/3772318.3791738](https://doi.org/10.1145/3772318.3791738) · CHI '26, Article 819
+- **方法**：4×2 混合设计（N=60），NAO vs 人类协作者 × 四类反馈，积木协作任务。
+- **发现**：情感/认知反馈均改善协作；模式在人机与人人中一致。
+- **🎯 对 RFA**：NAO 真机实验与统计写作的方法参照；提示机器人反馈需作为控制变量。
+- **差异**：一对一协作，无群体协商/授权/拒绝。
 
 ---
 
-## 四、中国机构研究（NAO 实证）
+## 三、10 篇 → RFA 需求映射
 
-- **[THRI 2026] Amplifying the Good, Muting the Bad**（见第一节）— 清华 Rau 组，NAO 角色自适应。🎯
-- **[CCD 2018] Which Country Are You from? A Cross-Cultural Study on Greeting Interaction Design for Social Robots**
-  Shidujaman & Mi（清华美院 X-Studio）· [Springer](https://doi.org/10.1007/978-3-319-92141-9_28)
-  NAO 亚洲跨文化问候手势设计；20 名四国被试。
-- **[HCII 2024] Playing Games with NAO: Gamified Training for Mild Cognitive Impairment with Socially Assisted Robots**
-  Dou & Yan · [DOI](https://doi.org/10.1007/978-3-031-76818-7_1)
-  NAO 游戏化认知训练干预 MCI 老年人。
-- 浙江大学 Zhai 组：教师对社交机器人的接受度系列研究（2024/2025，期刊）。
-
----
-
-## 五、综述与领域地图
-
-- **[Front. Robot. AI 2021] 10 Years of Human-NAO Interaction Research: A Scoping Review**
-  Amirova et al. · [DOI](https://doi.org/10.3389/frobt.2021.744526)
-  2010–2020 约 300 篇 NAO 研究系统梳理：教育 / 医疗 / 社交 / 自主程度。**入领域必读第一篇**。
-- **[2025] The NAO Robot in Healthcare and Education: A Scoping Review** · [DOI](https://doi.org/10.3233/SHTI250115)
-- **[DIS '26] Who Owns the Robot Matters: How Robot Ownership Shapes Belonging and Social Roles in Human Groups**
-  Pham, Dörrenbächer, Weisswange & Hassenzahl · [DOI](https://doi.org/10.1145/3800645.3812876) · Best Paper Honorable Mention
-  n=225：所有权框架重塑群体中的权力与信任感知。**RFA"集体授权"设计正当性的直接证据**。注意：这是实证 vignette 研究，引用时勿写成 review。🎯
-
----
-
-## 六、与 RFA 项目的映射
-
-| RFA 需求 | 对应论文 |
+| RFA 设计需求 | 支撑论文 |
 |---|---|
-| 干预时机预测 | Hadjiantonis '24（数据集）+ Pelikan CHI '16（话轮转换） |
-| 干预方式（gaze/言语） | Gillet HRI '26 + Shamekhi ICMI '19 |
-| 集体授权的正当性 | Pham DIS '26（所有权=社会信号） |
-| 干预的群体效应 | de Rooij HAI '23 + Geerts 2021 |
-| 复现起点 | Tanneberg IROS '24（AttentiveSupport） |
-| UIST 范式模板 | Jin UIST '26（设计空间 → WoZ 验证） |
+| 干预落在话轮转换相关位置 | #1 Pelikan CHI'16 |
+| 干预前授权（ask before intervene） | #2 Houtti CHI'25, #8 Leong CSCW'24 |
+| 匿名拒绝的理论正当性 | #3 Agarwal CSCW'24 |
+| 机器人角色与权力来源定位 | #4 Strohkorb Sebo CSCSW'20 |
+| UIST 结构模板（工件 → 验证） | #5 Jin UIST'26, #6 Zhou UIST'26 |
+| 拒绝后退出 / consent / alternatives | #7 Guo CHI'26 |
+| NAO 行为克制的依据 | #9 Michaelis CHI'22, #10 Kim CHI'26 |
 
 ---
 
 ## 维护
 
-- 新条目请附：年份 / 会议 / 等级 / DOI 或 arXiv 链接 / 一句话要点 / 🎯 标注。
-- "待核对"标记表示 DOI 需在引用前人工确认。
-- BibTeX 汇总见 `refs.bib`。
+- 新条目必须通过两条硬标准（CCF-A + 强相关），并附 DOI、精读链接、差异点。
+- BibTeX 见 [`refs.bib`](refs.bib)。
+- 逐篇精读与 10 篇综合矩阵见 [`analysis/`](analysis/)。

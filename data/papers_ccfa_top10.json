@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "project": "Revocable Facilitation Authority (RFA) -> UIST 2027",
+    "selection_date": "2026-11-29",
+    "criteria": [
+      "必须是 CCF-A 会议论文：CHI / CSCW / UIST（PACM HCI 的 CSCW 专刊计入 CSCW）",
+      "与 NAO 平台直接相关，或与『机器人在群体中的干预 / 授权 / 匿名 / 关注管理』主题强相关",
+      "按对 RFA 项目的支撑强度排序，只保留最相关的 10 篇"
+    ],
+    "excluded": "HRI / DIS / IUI / ICMI / IROS / RO-MAN / THRI / Frontiers 等非 CCF-A 会议论文全部移出主库；198 篇 Semantic Scholar 采集结果已删除",
+    "note": "所有 DOI 已于 2026-11-29 通过 ACM Digital Library 核实；被引数为核实当日粗略值"
+  },
+  "papers": [
+    {
+      "rank": 1,
+      "id": "pelikan2016whythatao",
+      "title": "Why That Nao? How Humans Adapt to a Conventional Humanoid Robot in Taking Turns-at-Talk",
+      "authors": ["Hannah R. M. Pelikan", "Mathias Broth"],
+      "venue": "CHI '16",
+      "venue_full": "Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems",
+      "year": 2016,
+      "ccf_rank": "A",
+      "doi": "10.1145/2858036.2858478",
+      "pages": "4921-4932",
+      "nao_direct": true,
+      "method": "多模态会话分析（EMCA）；NAO 猜谜（charade）游戏视频；被试与 NAO 面对面互动",
+      "findings": [
+        "被试很快调整话轮设计（选词、话轮长度、韵律）以适配 NAO 有限的感知能力",
+        "但话轮协调全程困难：话轮重叠、话轮结尾处长时间沉默反复出现",
+        "提出两条编程策略：(1) 在人类对话的『转换相关位置』(transition relevance place) 让机器人系统性保持可接收；(2) 让机器人的言语行动『条件性地要求回应』，而非『仅仅允许回应』"
+      ],
+      "rfa_relevance": "core",
+      "rfa_link": "RFA 在点名/邀请发言前必须落在话轮转换相关位置；named prompt 应写成条件性邀请（『如果你愿意…』）而非强制点名。这是论证『机器人插入群体对话存在会话组织困难』的最佳 CCF-A 引用。",
+      "gap": "只研究话轮的组织结构，不研究『谁授权机器人插话』，也无个体拒绝机制。"
+    },
+    {
+      "rank": 2,
+      "id": "houtti2025observe",
+      "title": "Observe, Ask, Intervene: Designing AI Agents for More Inclusive Meetings",
+      "authors": ["Mo Houtti", "Moyan Zhou", "Loren Terveen", "Stevie Chancellor"],
+      "venue": "CHI '25",
+      "venue_full": "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems, Article 709",
+      "year": 2025,
+      "ccf_rank": "A",
+      "doi": "10.1145/3706598.3713838",
+      "pages": "1-18",
+      "nao_direct": false,
+      "method": "9 场以用户为中心的 ideation → 原型『virtual co-host』→ 形成性实验室研究（n=68，12 组，18 次访谈）",
+      "findings": [
+        "参与者希望 AI 在干预前先『询问』(ask)，而非直接干预 → 提炼为 Observe-Ask-Intervene (OAI) 框架",
+        "使用原型的参与者偏好 OAI 胜过完全自主干预",
+        "但参与者会『合理化掉』(rationalize away) virtual co-host 的批评性反馈",
+        "给出面向 AI 影响行为、调解群体工作的设计指南"
+      ],
+      "rfa_relevance": "core",
+      "rfa_link": "这是与 RFA 最贴近的 CCF-A 先例：『ask before intervene』与 RFA 的『授权门控』同构。RFA 的新增点：OAI 的 ask 是 agent 主动询问；RFA 把 ask 升级为群体成员可随时撤销/个体可否决的确定性权限协议。",
+      "gap": "授权是设计时的静态偏好，不是运行时可撤销的权利；无个体匿名拒绝；无挑战/恢复机制；虚拟 co-host 无实体关注（gaze）。"
+    },
+    {
+      "rank": 3,
+      "id": "agarwal2024conversational",
+      "title": "Conversational Agents to Facilitate Deliberation on Harmful Content in WhatsApp Groups",
+      "authors": ["Dhruv Agarwal", "Farhana Shahid", "Aditya Vashistha"],
+      "venue": "CSCW '24",
+      "venue_full": "Proceedings of the ACM on Human-Computer Interaction, Vol. 8, Issue CSCW2, Article 491",
+      "year": 2024,
+      "ccf_rank": "A",
+      "doi": "10.1145/3687030",
+      "pages": "1-32",
+      "nao_direct": false,
+      "method": "21 名印度 WhatsApp 用户半结构化访谈 + design probe（展示 agent 示例）",
+      "findings": [
+        "参与者明确表达『需要匿名』(need for anonymity)，并建议用 AI 降低审议成本",
+        "参与者欣赏 agent 的中立性，但指出回音室群体中审议无效",
+        "识别出设计张力：隐私 vs 群体动态、私人空间中的言论自由",
+        "以审议理论为透镜比较审议与审核/事实核查"
+      ],
+      "rfa_relevance": "core",
+      "rfa_link": "为 RFA 的『匿名拒绝界面』提供直接的 CCF-A 理论正当性：在群体情境中，匿名是成员愿意表达异议/拒绝的前提。论文点出的『privacy vs group dynamics』张力正是 RFA 的核心研究问题。",
+      "gap": "纯文本群聊、无具身机器人；匿名是对所有发言者的总体设计，不是针对机器人关注的个体拒绝权；无授权撤销机制。"
+    },
+    {
+      "rank": 4,
+      "id": "strohkorbsebo2020robots",
+      "title": "Robots in Groups and Teams: A Literature Review",
+      "authors": ["Sarah Strohkorb Sebo", "Michael Stoll", "Brian Scassellati", "Malte F. Jung"],
+      "venue": "CSCW '20",
+      "venue_full": "Proceedings of the ACM on Human-Computer Interaction, Vol. 4, Issue CSCW2",
+      "year": 2020,
+      "ccf_rank": "A",
+      "doi": "10.1145/3415247",
+      "pages": "1-29",
+      "nao_direct": false,
+      "method": "系统性文献综述，覆盖机器人在群体中扮演的角色",
+      "findings": [
+        "界定群体 HRI 中机器人的角色分类（facilitator / teammate / mediator 等）",
+        "机器人的非言语行为和人格的微小变化会显著影响群体行为与人际互动",
+        "指出机器人在群体中的作用是『对个体与群体动态的双重影响』"
+      ],
+      "rfa_relevance": "core",
+      "rfa_link": "RFA 在 Related Work 定位必引：把机器人主持放入 group HRI 的角色分类。修正了原 README 的错误 DOI（原写 10.1145/3415232，正确为 10.1145/3415247）。",
+      "gap": "综述性质，不提出权限/拒绝机制；其角色分类是描述性的，不含规范性授权模型。"
+    },
+    {
+      "rank": 5,
+      "id": "jin2026eliciting",
+      "title": "Eliciting Empathetic Expression Through Robot-Initiated Touch in Companion Scenarios",
+      "authors": ["Yulin Jin", "Guanhua Wang", "Jingyuan Yang", "Xuerui Ma", "et al."],
+      "venue": "UIST '26",
+      "venue_full": "Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology",
+      "year": 2026,
+      "ccf_rank": "A",
+      "doi": "10.1145/3830398.3830695",
+      "nao_direct": true,
+      "method": "三步：(1) pilot 筛选 6 种机器人形态；(2) elicitation study（4 情绪 × 形态，产出 24 种用户偏好触摸手势）；(3) 虚拟环境 WoZ 验证",
+      "findings": [
+        "产出 24 种用户偏好的机器人发起触摸手势设计空间",
+        "NAO 出现在『Depressed → 抱臂』等偏好手势中",
+        "用 WoZ 在虚拟环境验证设计",
+        "提供『机器人 initiated 接触』的设计空间与可接受性证据"
+      ],
+      "rfa_relevance": "high",
+      "rfa_link": "RFA 走 UIST 路线的结构模板：先产出一个可命名的设计工件（他们=24 手势；我们=匿名拒绝机制设计空间），再用用户研究验证。UIST 评审要看的正是这种『工件感』。",
+      "gap": "触摸是机器人主动发起的亲密接触；不涉及公共场合的关注分配、拒绝权、授权撤销；且验证在虚拟环境而非真机。"
+    },
+    {
+      "rank": 6,
+      "id": "zhou2026chatmuse",
+      "title": "ChatMuse: Supporting In-Person Small-Group Conversation Experience with a Proactive Assistive AI Agent in Mixed Reality",
+      "authors": ["Shaoze Zhou", "Joaquin Frangi", "Diana Nelly Rivera Rodriguez", "Rawan Alghofaili", "et al.", "Chen Chen"],
+      "venue": "UIST '26",
+      "venue_full": "Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology, Article 122",
+      "year": 2026,
+      "ccf_rank": "A",
+      "doi": "10.1145/3830398.3830487",
+      "pages": "1-19",
+      "nao_direct": false,
+      "method": "MR 主动式辅助系统；分析所有对话参与者的言语/非言语线索，主动给出行为建议；within-subject 研究 + focus groups（6 组，N=18）",
+      "findings": [
+        "揭示 ChatMuse 支持参与的 7 项关键收益",
+        "把 AI 建议以 MR overlay 呈现（信息面板置于对话者头顶上方，不遮挡面部）",
+        " explored a new interaction space for proactive conversational support"
+      ],
+      "rfa_relevance": "high",
+      "rfa_link": "UIST 会议中的『主动干预 + 群体对话』近邻：证明 proactive agent 支持群体对话是 UIST 认可的方向。RFA 的差异是把干预对象从『被支持的那个用户』变成『整个群体的关注分配权』，并用实体机器人而非 MR 头显。",
+      "gap": "只有佩戴 MR 头显的那位用户获得支持（单向 assistive），不是群体协商；无拒绝/撤销权；无实体机器人 gaze。"
+    },
+    {
+      "rank": 7,
+      "id": "guo2026whenwere",
+      "title": "\"When We're Looking at the Robot, We See Each Other\": A Comparison of Robotic, Mirror-Based, and Hybrid Interventions for Stranger Interaction",
+      "authors": ["Serena Ge Guo", "Qi Yang", "Jenny J Yu", "Wenqian Niu", "Yunting Yan", "Guy Hoffman", "Gilly Leshed", "Keith Evan Green"],
+      "venue": "CHI '26",
+      "venue_full": "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems, Article 1291",
+      "year": 2026,
+      "ccf_rank": "A",
+      "doi": "10.1145/3772318.3791832",
+      "pages": "1-34",
+      "nao_direct": false,
+      "method": "MirrorBot（带自适应镜面的移动机器人） vs 纯镜面 vs 混合 vs 对照；4 条件实验；量化 + 半结构化访谈；含完整量表/编码本补充材料",
+      "findings": [
+        "机器人通过微妙重定向目光促进陌生人之间的眼神接触与低风险互动",
+        "讨论部分明确提出三条设计含义：『Knowing When to Withdraw』（知道何时退出）、『Facilitating Rather Than Performing』（促进而非表演）、『Ambiguity as a Design Resource』",
+        "指出玩味性互动需要 framing、consent 与 alternatives（同意与替代选项）"
+      ],
+      "rfa_relevance": "high",
+      "rfa_link": "CHI '26 最近邻：明确提出机器人调解社交时要『知道何时退出』并要求 consent 与 alternatives——与 RFA 的『拒绝后静默低头、群体不可见』以及『撤销权』在设计原则上直接呼应。是论文 design implications 必引。",
+      "gap": "场景是公共场所陌生人破冰，不是持续性群体讨论；consent 是事前 framing，不是运行中可撤销的个体权利；无匿名拒绝界面。"
+    },
+    {
+      "rank": 8,
+      "id": "leong2024dittos",
+      "title": "Dittos: Personalized, Embodied Agents That Participate in Meetings When You Are Unavailable",
+      "authors": ["Joanne Leong", "John Tang", "Edward Cutrell", "Sasa Junuzovic", "Gregory Paul Baribault", "Kori Inkpen"],
+      "venue": "CSCW '24",
+      "venue_full": "Proceedings of the ACM on Human-Computer Interaction, Vol. 8, Issue CSCW2, Article 494",
+      "year": 2024,
+      "ccf_rank": "A",
+      "doi": "10.1145/3687033",
+      "pages": "1-28",
+      "nao_direct": false,
+      "method": "两阶段实证：(1) 6 组焦点小组（n=24）；(2) WoZ 研究（10 组，n=39），对比 Ditto（形似本人）与 Delegate（不形似）",
+      "findings": [
+        "识别『什么场合适合派代表参会』及社会可接受性与代表风险",
+        "Ditto 更能唤起在场感与信任，并影响决策",
+        "暴露关系动态问题：社交礼仪维护、职业声誉、问责(accountability)"
+      ],
+      "rfa_relevance": "high",
+      "rfa_link": "从『谁授权 agent 代表我』的角度支撑 RFA 的授权理论：agent 的权威来自被代表者的委托，且伴随问责与声誉风险。可用于论证『授权必须可撤回』。",
+      "gap": "授权是一次性的委托（派人代会），不是会议中持续可协商的权限；无群体共同授权；无匿名拒绝。"
+    },
+    {
+      "rank": 9,
+      "id": "michaelis2022embodied",
+      "title": "Embodied Geometric Reasoning with a Robot: The Impact of Robot Gestures on Student Reasoning about Geometrical Conjectures",
+      "authors": ["Joseph E. Michaelis", "Daniela Di Canio"],
+      "venue": "CHI '22",
+      "venue_full": "CHI '22: Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems",
+      "year": 2022,
+      "ccf_rank": "A",
+      "doi": "10.1145/3491102.3517556",
+      "nao_direct": true,
+      "method": "NAO 动态手势 (dynamic gestures) vs 节拍手势 (beat gestures) 对照，学生几何猜想推理任务",
+      "findings": [
+        "具身手势提升学生对学习的感知，但未提升推理正确率",
+        "说明机器人非言语行为的收益存在边界"
+      ],
+      "rfa_relevance": "medium",
+      "rfa_link": "NAO + CCF-A 的补充证据：机器人具身行为（含 gaze/手势）不必然带来任务收益，因此 RFA 把 NAO 行为白名单限定为 TTS + 中性头部注视是有依据的克制设计。",
+      "gap": "一对一教育场景，无关注分配、群体协商、权限机制。"
+    },
+    {
+      "rank": 10,
+      "id": "kim2026affective",
+      "title": "Affective and Cognitive Feedback from a Robot for Human-attributed Failure Handling",
+      "authors": ["Jihwan Kim", "Myeongul Jung", "Donghyun Kang", "Taehyun James Rhee", "Dooyong Kim", "Kwanguk Kim"],
+      "venue": "CHI '26",
+      "venue_full": "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems, Article 819",
+      "year": 2026,
+      "ccf_rank": "A",
+      "doi": "10.1145/3772318.3791738",
+      "pages": "1-16",
+      "nao_direct": true,
+      "method": "4×2 混合因子设计（N=60）：NAO vs 人类协作者 × 成功/情感反馈/认知反馈/无反馈，协作积木任务",
+      "findings": [
+        "情感与认知反馈均改善协作体验（teamwork quality, copresence, intimacy）",
+        "情感线索带来最强社会关系收益（copresence, intimacy），认知线索更提升 teamwork quality",
+        "模式在人机与人人协作中一致，说明存在超越执行者的团队层面期待"
+      ],
+      "rfa_relevance": "medium",
+      "rfa_link": "CHI '26 最新的 NAO 真机实验范例：4×2 混合设计、量化协作指标，是 RFA 实验设计与统计写作的方法参照；也提示机器人言语反馈需作为控制变量。",
+      "gap": "一对一协作，不涉及群体关注协商、授权或拒绝。"
+    }
+  ]
+}
