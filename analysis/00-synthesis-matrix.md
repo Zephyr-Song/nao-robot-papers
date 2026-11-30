@@ -1,6 +1,7 @@
 # 综合解读矩阵 · 10 篇 CCF-A 论文 × RFA 研究缺口
 
 > 生成日期：2026-11-29 · 数据源：`data/papers_ccfa_top10.json` · 逐篇精读：`analysis/01`–`10`
+> **更新（2026-11-30）**：10 篇精读已升级为英文深度报告（每篇 ~3 页 / 1400+ 词），覆盖：bibliographic record、research topic & motivation、RQs、study design、**how the argument is made（论证方法）**、findings、critique、RFA mapping、citation strategy。每篇末尾附 Source Note 标注信息来源等级。
 
 ## 1. 10 篇一览（按与 RFA 相关度）
 
