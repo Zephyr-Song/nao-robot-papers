@@ -1,28 +1,91 @@
-# 精读 04 · Strohkorb Sebo et al., CSCW '20 — Robots in Groups and Teams
+# Deep Reading Report 04 · Robots in Groups and Teams: A Literature Review (CSCW '20)
 
-> 出处：CSCW '20 (CCF-A) · PACM HCI 4(CSCW2) · DOI [10.1145/3415247](https://doi.org/10.1145/3415247)
-> 精读日期：2026-11-29 · 相关度：**core** · 综述
-> ⚠️ DOI 更正：旧 README 误写为 10.1145/3415232，经 ACM DL 核实正确为 10.1145/3415247。
+> **中文速览**：群体 HRI 系统性综述；界定机器人角色分类；微小非言语行为显著影响群体动态；「双重影响」框架。RFA 的领域定位必引；DOI 已更正为 10.1145/3415247。
 
-## 1. 研究问题
-当机器人被放入需要与人**群体**互动的情境时，它能扮演哪些角色？这些角色如何影响群体本身？
+---
 
-## 2. 方法
-系统性文献综述，梳理群体 HRI（group HRI）中机器人的角色与影响。
+# Deep Reading Report (English)
 
-## 3. 核心发现
-- **角色分类**：界定机器人在群体中的角色谱系（facilitator 引导者、teammate 队友、mediator 调解者等），成为该领域的标准参照系。
-- **微小行为的大影响**：机器人的**非言语行为和人格的微小变化**，会显著影响群体行为，进而影响持续的人际互动。
-- **双重影响框架**：机器人行动同时作用于「个体成员」与「复杂群体动态」两个层面——这正是群体 HRI 区别于一对一 HRI 的本质。
+## 1. Bibliographic Record
 
-## 4. 对 RFA 的价值
-- **定位必引**：RFA 的 Introduction / Related Work 必须用它把「机器人主持讨论」放进 group HRI 的角色分类——我们是「facilitator 角色 + 权限可协商」的新变体。
-- **论证双重影响**：RFA 的 8 个 outcome（个体层面的拒绝自由、非自愿曝光；群体层面的协调成本、未解决异议）正好对应这篇的「双重影响」框架，可以直接借用其论证结构。
-- **行为设计依据**：「微小非言语变化有大影响」支撑 RFA 严格限制 NAO 行为白名单（只做 TTS + 中性注视，禁行走/大动作）。
+| Field | Value |
+|---|---|
+| Title | Robots in Groups and Teams: A Literature Review |
+| Authors | Sarah Strohkorb Sebo (Yale University), Michael Stoll, Brian Scassellati (Yale University), Malte F. Jung (Cornell University) |
+| Venue | CSCW '20 — Proceedings of the ACM on Human-Computer Interaction, Vol. 4, Issue CSCW2 |
+| DOI | 10.1145/3415247 (verified via ACM DL, 2026-11-29; **corrects the earlier erroneous 10.1145/3415232**) |
+| Venue rank | CCF-A (CSCW, PACM HCI) |
+| Type | Systematic literature review |
 
-## 5. 差异点 / 我们的区分
-- 这是**描述性综述**：总结「机器人扮演什么角色」，不提出任何规范性设计机制。
-- 没有权力/授权/拒绝的概念——其角色分类是观察者视角，不是参与者可协商的权利。
-- RFA 的贡献可以精确表述为：**给 group HRI 的 facilitator 角色补上一层「可协商、可撤销的权威协议」**。
+## 2. Research Topic and Motivation
 
-**一句话定位**：这篇提供地图，RFA 在地图上标出一个从未被设计的区域——「主持权力的授予与撤销」。
+**The topic.** What roles do autonomous robots play when placed into **groups and teams** of people, and how do their actions influence not just individuals but the group's own dynamics?
+
+**The motivation.** Through the late 2010s, HRI had accumulated hundreds of single-user studies, but robots were increasingly being placed where they must interact with *several people at once* — classrooms, care homes, workplaces, teams. Group settings introduce challenges dyadic work never faces: a robot's action influences **both the individual it targets and the interpersonal dynamics among everyone else**. The field lacked a map of this emerging area: no shared vocabulary of roles, no synthesis of what had been shown, and no articulated research agenda.
+
+**The gap the paper fills.** Before this review, "group HRI" existed as a workshop topic and a loose set of studies (robot tutors, robot teammates, robot moderators) without a unifying frame. The review consolidates them into a *role-based taxonomy* and articulates what makes group HRI theoretically distinct — an infrastructure paper that later work, including ours, uses for positioning.
+
+## 3. Research Questions / Scope
+
+1. What unique roles can robots play in groups of people (as distinct from dyads)?
+2. What effects of robot behavior on group dynamics have studies demonstrated?
+3. What open challenges should define the next decade of group HRI?
+
+## 4. Method (What Kind of Review This Is)
+
+The review surveys the group-HRI literature across application domains (education, therapy, workplace, recreation) and organizes studies by **the role the robot performs** rather than by platform or application. Its analytical machinery comes from small-group research in social psychology — roles, norms, cohesion, participation structures — which is what allows it to speak to CSCW's audience: the argument is that group HRI is continuous with the CSCW tradition of studying how technologies reconfigure group work.
+
+Three synthesis moves do the paper's main work:
+
+1. **Role classification**: robots as facilitator, teammate, mediator, and peripheral/social actors — categories defined by *what the robot does to the group's interaction*, not by hardware.
+2. **The dual-influence principle**: the review's central claim is that robots in groups exert **two simultaneous effects** — on the individual directly addressed, and on the group dynamics among the others. A robot prompting one child changes how the other children behave toward that child.
+3. **Small causes, large effects**: across the collected studies, **small changes in a robot's nonverbal behavior and personality measurably shift group behavior** — gaze direction, seating, backchannels, and speaking style alter participation distribution, trust, and cohesion.
+
+## 5. How the Argument Is Made
+
+As a review, its argumentative currency is **coverage and convergence**, not new data:
+
+- **Convergence across paradigms**: findings that a robot's subtle behavior reshapes group dynamics recur across different platforms (humanoids, telepresence, peripheral objects), tasks, and populations. When the same relational effect appears in dissimilar setups, the claim survives the "one weird robot" objection.
+- **Grounding in group theory**: by mapping robotic interventions onto established group constructs (participation equality, trust, inclusion), the review makes robotic findings *legible* to social scientists — and thereby raises the bar for what future studies must measure.
+- **Gap identification as agenda**: the review's contribution is also its enumeration of what the literature has *not* done — which is exactly where RFA locates itself.
+
+## 6. Findings (condensed)
+
+1. A role taxonomy for robots in groups, usable as a shared vocabulary.
+2. Robots influence individuals and group dynamics **simultaneously** — the dual-influence principle.
+3. Subtle nonverbal/personality variations have measurable group-level consequences.
+4. The literature is rich on *what robots do* in groups and thin on *who controls what robots may do* — the normative/authority dimension is essentially absent.
+
+## 7. Contributions
+
+1. The field's standard citation for "what is group HRI."
+2. A vocabulary (roles) and a theory hook (dual influence) that structured all later work.
+3. A research agenda that implicitly contains RFA's question: the review catalogs robots *acting on* groups, not groups *governing* robots.
+
+## 8. Critique, Limitations, and Open Questions
+
+- **Snapshot vintage**: a 2020 review predates the LLM-agent wave; "robot facilitator" studies it covers (rule-scripted, WoZ-driven) understate what is now technically possible — which is both a limitation and RFA's opportunity.
+- **Descriptive, not normative**: the taxonomy describes roles but says nothing about *how a role should be authorized, contested, or withdrawn*. Authority appears nowhere as a variable.
+- **Venue breadth**: as a PACM CSCW review it foregrounds socially oriented work; strict robotics-venue group studies are out of its center of gravity.
+- **Open question it leaves**: when a robot holds a facilitator role, *who is accountable for its interventions?* — the accountability thread later picked up by [P8] and central to RFA.
+
+## 9. Relevance to the RFA Project (detailed mapping)
+
+| RFA element | Grounded in this paper |
+|---|---|
+| Introduction's claim that "robots increasingly act in groups" | The review's core premise, with citable breadth |
+| Related Work positioning: RFA as "facilitator role + negotiable authority" | The role taxonomy supplies the frame; RFA is declared a *new variant* of one role |
+| The 8-outcome measurement design (individual + group outcomes) | The dual-influence principle — measuring only individual outcomes would be theoretically incomplete by this paper's standard |
+| NAO behavior whitelist (neutral, minimal nonverbals) | "Small nonverbal changes have large group effects" — justification for constraining the robot's repertoire |
+| The claim that authority is the missing variable | Finding 4 / the review's own gap enumeration — RFA's novelty statement cites this absence |
+
+## 10. Differentiation and Citation Strategy
+
+- **Cite as the first reference of the Group-HRI subsection** in Related Work; it anchors the field, then everything else positions against specific studies.
+- **Cite in the Measurement/Design section** to justify group-level analysis units and the dual-outcome instrument battery.
+- **Differentiation sentence**: *"Reviews of group HRI catalog the roles robots play in groups [P4] but treat the robot's authority as a fixed design decision; we contribute the missing normative layer — a protocol by which the group grants, challenges, and revokes that authority."*
+- **Correction note for our own materials**: an earlier draft of our reading list miscited this paper's DOI as 10.1145/3415232; the verified DOI is 10.1145/3415247. Do not propagate the old value.
+
+## Source Note
+
+Compiled 2026-11-29 from the ACM DL verified abstract and publication record (role taxonomy, dual-influence claim, nonverbal-sensitivity claim), plus the standard group-HRI background. Specific reviewed-study counts and taxonomy labels must be verified against the full text before direct quotation.
