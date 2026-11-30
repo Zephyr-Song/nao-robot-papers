@@ -1,0 +1,52 @@
+{
+ "01": {
+  "title": "Why That Nao?: How Humans Adapt to a Conventional Humanoid R",
+  "pdf": "http://urn.kb.se/resolve?urn=urn:nbn:se:liu:diva-131546",
+  "arxiv": ""
+ },
+ "02": {
+  "title": "Observe, Ask, Intervene: Designing AI Agents for More Inclus",
+  "pdf": "https://arxiv.org/pdf/2501.10553",
+  "arxiv": "2501.10553"
+ },
+ "03": {
+  "title": "Conversational Agents to Facilitate Deliberation on Harmful ",
+  "pdf": "https://arxiv.org/pdf/2405.20254",
+  "arxiv": "2405.20254"
+ },
+ "04": {
+  "title": "Robots in Groups and Teams",
+  "pdf": "https://dl.acm.org/doi/pdf/10.1145/3415247",
+  "arxiv": ""
+ },
+ "05": {
+  "title": "Eliciting Empathetic Expression Through Robot-Initiated Touc",
+  "pdf": "https://doi.org/10.1145/3830398.3830695",
+  "arxiv": ""
+ },
+ "06": {
+  "title": "ChatMuse: Supporting In-Person Small-Group Conversation Expe",
+  "pdf": "https://doi.org/10.1145/3830398.3830487",
+  "arxiv": "2607.18556"
+ },
+ "07": {
+  "title": "\"When We're Looking at the Robot, We See Each Other\": A Comp",
+  "pdf": "https://doi.org/10.1145/3772318.3791832",
+  "arxiv": ""
+ },
+ "08": {
+  "title": "Dittos: Personalized, Embodied Agents That Participate in Me",
+  "pdf": "https://dl.acm.org/doi/pdf/10.1145/3687033",
+  "arxiv": ""
+ },
+ "09": {
+  "title": "Embodied Geometric Reasoning with a Robot: The Impact of Rob",
+  "pdf": "",
+  "arxiv": ""
+ },
+ "10": {
+  "title": "Affective and Cognitive Feedback from a Robot for Human-attr",
+  "pdf": "https://doi.org/10.1145/3772318.3791738",
+  "arxiv": ""
+ }
+}

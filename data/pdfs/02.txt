@@ -1,0 +1,1602 @@
+Observe, Ask, Intervene: Designing AI Agents for More Inclusive Meetings
+MO HOUTTI, Department of Computer Science & Engineering, University of Minnesota, USA
+MOYAN ZHOU, Department of Computer Science & Engineering, University of Minnesota, USA
+LOREN TERVEEN, Department of Computer Science & Engineering, University of Minnesota, USA
+STEVIE CHANCELLOR, Department of Computer Science & Engineering, University of Minnesota, USA
+Video conferencing meetings are more effective when they are inclusive, but inclusion often hinges on meeting leaders’ and/or
+
+arXiv:2501.10553v1 [cs.HC] 17 Jan 2025
+
+co-facilitators’ practices. AI systems can be designed to improve meeting inclusion at scale by moderating negative meeting behaviors
+and supporting meeting leaders. We explored this design space by conducting 9 user-centered ideation sessions, instantiating design
+insights in a prototype “virtual co-host” system, and testing the system in a formative exploratory lab study (𝑛 = 68 across 12
+groups, 18 interviews). We found that ideation session participants wanted AI agents to ask questions before intervening, which
+we formalized as the “Observe, Ask, Intervene” (OAI) framework. Participants who used our prototype preferred OAI over fully
+autonomous intervention, but rationalized away the virtual co-host’s critical feedback. From these findings, we derive guidelines for
+designing AI agents to influence behavior and mediate group work. We also contribute methodological and design guidelines specific
+to mitigating inequitable meeting participation.
+CCS Concepts: • Human-centered computing → Empirical studies in HCI; Computer supported cooperative work.
+Additional Key Words and Phrases: Video Conferencing, Group Work, Meetings, Inclusion, AI
+ACM Reference Format:
+Mo Houtti, Moyan Zhou, Loren Terveen, and Stevie Chancellor. 2025. Observe, Ask, Intervene: Designing AI Agents for More Inclusive
+Meetings. In Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI ’25), April 26 - May 1, 2025, Yokohama,
+Japan. ACM, New York, NY, USA, 29 pages. https://doi.org/10.1145/3706598.3713838
+
+1
+
+INTRODUCTION
+
+Video conferencing (VC) platform adoption has exploded in recent years [46, 84]. Today, platforms like Zoom support
+large and ever-increasing amounts of group work across schools [82], workplaces [18], and government agencies [1].
+This shift to VC-mediated group work has renewed interest in HCI to innovate in and improve virtual meetings
+(e.g., [23, 42, 64, 71]).
+An important yet challenging dimension for improving meetings is making them inclusive—enabling all attendees to
+participate to the extent they desire. Inclusion in organizations is important for many reasons—it improves satisfaction [17], performance [20], and creativity [56]. However, making meetings inclusive is hard work for meeting leaders
+and participants, so they often turn to co-facilitators for assistance [42]. This is a good solution, consistent with prior
+work finding that facilitators enhance meeting outcomes [4, 7, 11]. But facilitation also is hard work and many teams
+do not have the requisite training or funding to hire a facilitator [38].
+Permission to make digital or hard copies of all or part of this work for personal or classroom use is granted without fee provided that copies are not
+made or distributed for profit or commercial advantage and that copies bear this notice and the full citation on the first page. Copyrights for components
+of this work owned by others than ACM must be honored. Abstracting with credit is permitted. To copy otherwise, or republish, to post on servers or to
+redistribute to lists, requires prior specific permission and/or a fee. Request permissions from permissions@acm.org.
+© 2025 Association for Computing Machinery.
+Manuscript submitted to ACM
+1
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+We know from decades of research on group work that technology mediates our ability to do work well [67]—and we
+argue that technology mediates some of the challenges of making VC meetings more inclusive. The benefits of inclusion
+translate to the VC meeting context [23], but making VC meetings inclusive is challenging because of sociotechnical
+barriers [42]. Recently, Houtti et al. [42] found that the burden of facilitation falls on VC meeting leaders, who are often
+ill-equipped to run meetings equitably and do not have technical affordances to let them delegate their responsibilities.
+Taken together, we see a gap in the technology design of VC meetings, the pragmatic way they are managed, and the
+potential of technology to serve as a facilitator to make meetings more inclusive. This suggests a role for systems to act
+as a facilitator for inclusion to overcome issues of scalability and burden on attendees.
+To explore this design space, we adopted the metaphor of a “virtual co-host” to facilitate more inclusive meetings,
+building on aforementioned work showing that better facilitation can improve meeting inclusion [42] and other
+outcomes [4, 7, 11]. We synthesize these insights in the VC space with ongoing work that uses AI as a tool for assisting
+in meetings [71] and as an agent for delegation. Using this metaphor as a starting point, we conducted ideation sessions
+to solicit feature ideas for an agent that could engage with meeting participants. Participants designed co-hosts to
+seek explicit feedback from meeting participants before deciding to intervene on their behalf. We formalized this as an
+AI framework called “Observe, Ask, Intervene” (OAI). Participants also designed co-hosts to give negative feedback
+privately, revealing an exciting opportunity for AI systems—to mitigate the social discomfort that occurs when humans
+communicate negative feedback to each other [2, 16, 31, 39, 48, 83].
+We tested these insights by prototyping a rule-based AI virtual co-host and conducting a formative evaluation through
+an exploratory lab study. The lab study included 68 participants across 12 groups of size 4-7. All groups completed a
+structured task through the same VC platform, with our virtual co-host present in 7 of the 12 groups. We collected
+in-depth qualitative feedback by interviewing 18 participants who interacted with the co-host, and quantitatively
+analyzed post-study questionnaires on meeting quality. We found that asking questions prior to interventions gave
+participants feelings of agency, was preferred over fully autonomous intervention, and was minimally distracting,
+but that hosts and over-participators rationalized away the virtual co-host’s critical feedback. Despite the feedback’s
+ineffectiveness, we also found that subjective assessments of meeting quality were better with the virtual co-host
+present.
+Our findings inform the design of AI systems that seek to influence human behavior and/or mediate synchronous
+group work. We contribute:
+
+• details and operationalization of the “Observe, Ask, Intervene” (OAI) framework. By enlisting user judgment,
+OAI lets AI systems intervene without concerns about inaccuracy seen in prior work [71]. We show that OAI
+improves user agency, discuss how it follows from broader principles in human-AI interaction, and provide
+detailed design recommendations for OAI-based systems.
+• evidence of a key limitation and benefit of AIs as social actors [65]: they exert little normative pressure. Based on
+this we discuss implications for designing effective interventions, providing examples of how our system’s chosen
+interventions could be altered to have the desired effects. We further highlight opportunities for leveraging AI to
+promote otherwise difficult feedback exchange in group contexts.
+• methodological and design guidelines for future work on using AI systems to make meetings more inclusive. For
+example, we highlight key shortcomings of user-centered methods when designing such systems.
+2
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+We present our work in two parts. We first focus on the ideation sessions and the prototype that emerged from them.
+We then cover our exploratory evaluation of the virtual co-host, including follow-up interviews with participants. We
+conclude by discussing implications for designing AI systems in and beyond the virtual meeting context.
+2
+
+RELATED WORK
+
+In this section, we outline the current state of sociotechnical solutions for VC meetings, other work informing the
+design of AI agents, and prior research on human-AI interaction.
+2.1
+
+Sociotechnical Solutions for VC Meetings
+
+Video conferencing (VC) is understood to be limited in key ways compared to in-person interaction. For example, VC
+limits nonverbal communication [10, 40, 42, 87], which can reduce social cohesion [15] and meeting satisfaction [40],
+and increase psychological fatigue [9].
+Scholars and practitioners in and beyond CHI have explored social and sociotechnical solutions to many of VC’s
+problems, often taking translucence-based [30] approaches that make social information more visible to meeting
+attendees. In a series of experiments, Hills et al. [40], found that training students to employ “video meeting signals”—
+a simple set of gestures used to communicate common feelings—increased meeting satisfaction. In an empirical
+study, Nguyen and Canny [66] found that non-traditional VC setups that preserve the ability for spatial referencing
+improved the formation of intragroup trust. Langner et al. [54] found that employing a joint attention eye-tracking
+system improved meeting participants’ focus. Other solutions have leveraged AI. Murali et al. [64] implemented
+AffectiveSpotlight, which overcomes the difficulty of gauging audience mood by identifying and spotlighting the most
+expressive person in the meeting at intervals. Samrose et al.’s MeetingCoach [71] uses AI to detect various behavioral
+cues in meetings, and consolidates them into a post-meeting dashboard that was shown to improve understanding of
+meeting dynamics. Many commercial systems (e.g., [5, 32, 70]) use AI to perform difficult and helpful administrative
+tasks such as transcription, note-taking, topic tracking, and/or summarization.
+Prior research suggests that, while useful, translucence-based approaches are inherently limited. For example,
+“nudging”—influencing humans’ behavior by altering how information is presented—has been shown to encourage
+prosocial behavior in a range of contexts [60, 75, 85], but Hummel and Maedche [45] find in a quantitative review
+that nudges have small effect sizes. Informational approaches rely on meeting attendees to decide appropriate actions
+based on the information presented, but they do not attend to strong non-informational (often social) incentives that
+can influence behavior in counter-productive directions—e.g., structural inertia [36], peer pressure [22], or cognitive
+dissonance [37]. AI agent-based approaches could overcome these limitations by taking a more active role in meetings,
+but existing work on designing AI agents for behavior change has mostly been limited to single-user contexts—e.g.,
+encouraging regular breaks [69] and self-reflection [50]. We extend this work by exploring unique challenges (e.g.,
+managing peer social pressure) that arise when designing AI agents to mediate synchronous group work.
+We specifically explore how AI agent-based systems could address a common VC problem surfaced by Houtti et al.
+[42], who found in an interview study that VC meetings rely too much on meeting leaders to make meetings more
+inclusive. They suggest two mechanisms for mitigating this issue in VC meetings: “transferring control from meeting
+leaders to technical systems or other attendees and helping meeting leaders better exercise the control they do wield.” We used
+the virtual co-host metaphor to explore the design space of the former recommendation, by mirroring the social role of
+a person to whom meeting leaders often transfer control [4, 7, 42]. Our virtual co-host assumes joint responsibility over
+3
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+meeting inclusion by reminding hosts to facilitate more inclusively when needed, giving them information to help
+them do so, and giving other meeting participants direction on how to be more inclusive.
+
+2.2
+
+Designing Automated Agents
+
+Extensive research has explored the design and use of automated (AI and non-AI) agents for various purposes. Liao
+et al. [57] prototyped a personal assistant to help employees find work-related information and evaluated it in a
+field study. They found, among other things, that interrupting users with proactive interaction is risky, especially
+for those with busy work schedules. Kocielnik et al. [50] explored the use of a conversational agent for workplace
+self-reflection, highlighting user preferences and trade-offs between voice- and chat-based interaction. Fitzpatrick et al.
+[33] employed a conversational agent to administer cognitive behavioral therapy and found that it reduced feelings of
+depression. Schroeder et al. [76] did the same for dialectical behavioral therapy with positive results. D’Mello et al. [28]
+demonstrated that a conversational AI could tutor students.
+Other work has shown how automated agents can influence behavior, delineating both their capabilities and
+limitations. Vollmer et al. [86], for example, found that humanoid robots’ answers to a question did not affect how
+adult humans answered, though other humans’ answers did. This suggests that, unlike humans, automated agents
+cannot exercise subtle peer pressure. Conversely, Bickmore et al. [12] found that a conversational agent was more
+effective than a pedometer in encouraging people to walk more, demonstrating the ability of automated agents to
+change behavior more effectively than passive informational approaches. Like Bickmore et al., we explore the use of
+a proactive automated agent to change behavior, this time in the group work context of meetings. Virtual meeting
+inclusion often falls on meeting hosts [42], so we use the “co-host” metaphor to solicit designs for an automated agent
+that assumes some of this responsibility.
+
+2.3
+
+Human-AI Interaction
+
+AI systems are commonly implemented to be responsive to user interaction. For example, the popular “human-in-theloop” paradigm involves users to iteratively improve algorithmic decision-making. Interaction can take many forms:
+controlling the learning process [63], providing training data [88], annotating and labeling raw data [62], fact-checking
+against misinformation [26], and much more [35, 89].
+As the number of user-facing AI applications has increased, a growing body of work has looked to inform how we
+should design human-AI interaction at the interface level. Amershi et al. [6], for example, propose 18 general design
+guidelines for human-facing AI technologies. Among them is “Enabl[ing] the user to provide feedback indicating their
+preferences during regular interaction with the AI system.” Schmidt [73] similarly focuses on the importance of control in
+human-AI interaction, arguing that “being able to determine what should happen is strongly related to self-determination
+and freedom of choice, and is ultimately a basis for feeling safe.” Schmidt and Herrmann [74] propose “intervention user
+interfaces” allowing humans to intervene in AI processes with immediate effect. Lai et al. [53] propose a paradigm
+where users circumscribe “trustworthy regions” of action that can be conditionally delegated to AI systems.
+Our work builds on this. Prior work and our ideation sessions led us to test a system that defers to user judgment
+when deciding how and whether to intervene. Therefore, our exploratory evaluation of the system let us test claims
+made by Schmidt and Herrmann and others about the importance of agency in designing interactive AI systems.
+4
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+ID
+
+Gender
+
+Race and Ethnicity
+
+Age
+
+Job Level
+
+D1
+
+Male
+
+Asian
+
+40-44
+
+First-level management
+
+D2
+
+Female
+
+White (non-Hispanic)
+
+20-24
+
+Intermediate level
+
+D3
+
+Male
+
+Asian
+
+20-24
+
+Entry level
+
+D4
+
+Female
+
+Asian (Korean)
+
+25-29
+
+First-level management
+
+D5
+
+Male
+
+Asian
+
+20-24
+
+Entry level
+
+D6
+
+Female
+
+White
+
+25-29
+
+Intermediate level
+
+D7
+
+Male
+
+Asian (Indian)
+
+25-29
+
+Intermediate level
+
+D8
+
+Female
+
+Korean-American
+
+25-29
+
+Entry level
+
+D9
+
+Male
+
+Asian
+
+25-29
+
+Intermediate level
+
+Table 1. Ideation session participants’ basic demographic information. All questions (except job level) were free response.
+
+3
+
+PART 1: USER-CENTERED IDEATION
+
+Recall that our work is split into two parts: user-centered ideation sessions and an exploratory lab study. We begin with
+the former, outlining the methods, findings, and the system they led us to prototype.
+3.1
+
+Ideation Session Methods
+
+We conducted 9 ideation sessions over Zoom (Figure 1) with a semi-structured design activity. (Basic demographic
+information is reported in Table 1). Participants had all engaged in group work via VC platforms through their
+employment or other means. We received approval for our study from our institution’s IRB. All participants were
+invited to participate by a research team member through email, either because they were direct personal connections
+or because they had participated in a previous study in our lab and had consented to be contacted for follow-up research
+studies. Participants were compensated with $20 Amazon gift cards.
+The ideation sessions let us explore design possibilities and needs in detail. Recall that in the prior work (e.g., [4, 7, 42],
+see Related Work for more), better facilitation improves meeting outcomes. Therefore, we began each session by
+presenting the virtual co-host metaphor, explaining that its goal was to reduce inequitable barriers to participation. To
+do this, it could behave like any other (human) participant in the meeting—i.e., it could interact with other attendees
+
+Fig. 1. Summary of ideation session methods, analysis objects, and outputs.
+5
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+through text, audio, or any of the platform’s other affordances like screen-sharing, but could not modify the platform’s
+UI. We set these constraints to ensure participants focused their ideation on the agent rather than improvements to
+video conferencing platform UIs, in accordance with our research goals as informed by prior work. The rest of the
+session was then split into two parts:
+• Design activity: We asked each participant to design a virtual co-host that could intervene to mitigate inequitable
+barriers to participation in their workplace meetings. We asked each participant contextual questions to keep them
+moving towards a final design (e.g., “which of the two approaches you proposed do you think is more compelling?”)
+or to clarify the reasoning behind design decisions (e.g., “how do you see this feature reducing inequity?” or “why
+should the co-host send this information privately instead of publicly?”). (∼30 min)
+• Presentation: We gave participants time to sketch their final idea on a Google Jamboard. They then presented
+their idea to us, and we asked follow-up questions as needed to understand the motivations behind specific
+design decisions. (∼15 min)
+Two of the authors conducted the ideation sessions. Sessions were recorded and transcribed for future reference.
+We adopted a collaborative design thinking [61] approach to analyze artifacts and develop a final design. From the
+Jamboard artifacts, the two authors identified key design insights, described in the following subsection. Building
+directly on features designed by participants, they collaboratively brainstormed how to design feasible iterations that
+would instantiate the key design insights, could plausibly alter meeting behavior, would be measurable in simulated
+lab study meetings, and could give us useful information about designing AI agents for improving meeting inclusion.
+These considerations were balanced by synthesizing participant ideas, design insights, and insights from prior research.
+3.2
+
+Ideation Session Findings
+
+From our ideation sessions, we gleaned several insights about when and how a virtual co-host should intervene in
+meetings. We outline these design insights next and, where relevant, we highlight how prior work shaped our thinking
+on them.
+3.2.1 When? After asking for explicit user input. There was a ubiquitous preference for interactive over fully autonomous
+AI. Users’ co-host ideas demonstrated a desire to retain some human control over the co-host’s behavior. For example,
+D6 designed a co-host to ask people “what is the purpose of this meeting?” before deciding whether to intervene on
+their behalf. D7 designed a co-host to provide nudges based on behaviors the user says they want help with. Other
+examples include transcribing meeting content when asked (D1), pinging the host when asked (D9), delivering questions
+anonymously when asked (D4), and nudging the current speaker when someone indicates they would like to speak (D3,
+D5).
+Interactivity could plausibly reduce mistrust in the system’s inferences. Participants in Samrose et al. [71] were
+skeptical about AI’s ability to accurately assess their internal states based on external cues: (“I don’t feel that AI is
+good enough at sentiment.” “I have some doubts on whether this can be done accurately, given how subjective some of this
+information would be.” [71]) Deferring to humans has been used as a solution in other, high-stakes domains where users
+are worried about AI system accuracy [14, 49, 81]. Making our co-host rely on user input would let us test whether
+similar solutions can improve trust in AI systems for VC meetings.
+The co-host should be proactive in soliciting user input. D6 designed a co-host that followed what they called the
+“trigger, message, call to action” cycle, as shown in Figure 2—a process where the virtual co-host is triggered into
+action by automated inferences, messages affected attendees to verify its inferences, then provides a targeted call to
+6
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+action based on feedback. Prior work suggests many VC features are underused because meeting participants must
+know of them and seek them out [42]. We reasoned that the onus should not be on users to always prompt the virtual
+co-host’s actions or it would be an underused feature. We therefore adopted D6’s approach, and renamed it “Observe,
+Ask, Intervene” (OAI).
+3.2.2 How? Non-intrusively and gently. Ideation participants imagined lightweight, non-intrusive, and friendly interventions. D6, for example, proposed a feature that communicates whether anyone is struggling with the meeting
+content (Figure 2). D7 proposed a virtual co-host that alerts the host when they move to a new topic without letting
+others chime in. D8 noted that feedback messages should be “something friendly”. D2 and D6 suggested speaking time
+as a useful baseline metric for understanding whether everyone can participate, and noted that visualizations could
+make feedback easier to digest.
+3.2.3 How? Privately. Implicit in participants’ preferences for “friendly” interventions was a desire to avoid creating
+social discomfort. This manifested more explicitly when they articulated why the co-host should intervene privately.
+When asked to whom speaking time visualizations should be displayed, D6 said:
+“It’s better just to have it for the facilitator, or maybe just for the person who’s speaking too much... I wouldn’t
+share it with the whole group, I would just share it with the people whose behavior you’re trying to change,
+which in this case sounds like those who are speaking too much. ”
+She predicted that public interventions would make over-participators “anxious, and counting the seconds as they’re
+speaking” and wanted to avoid creating discomfort. D3, who designed a co-host to deliver text-based nudges to the
+current speaker, also indicated that feedback should be targeted at the person whose behavior we are trying to change.
+D2 expressed that public interventions might even make under-participators uncomfortable by highlighting that “this
+person hasn’t spoken for a little while.”
+
+Fig. 2. Partial screenshot of a participant’s Jamboard, explaining their preferred virtual co-host features. Sticky notes 3-5 describe the
+“trigger, message, call to action” cycle, which we adapted to “Observe, Ask, Intervene”.
+7
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+This was valuable given that receiving negative feedback from human peers is a frequent source of social discomfort [2,
+16, 31, 39, 48, 83] even when the feedback is given privately. Combining prior work with our participants’ requests
+revealed an exciting opportunity: to deliver critical feedback without social discomfort by having an AI
+agent deliver feedback instead of a human. Prior work has shown that publicly shared speaking time visualizations
+during meetings lead over-participators to speak less [27]. Supplementing visualizations with private feedback and
+suggestions from an automated agent—as opposed to displaying impersonal labeled visualizations to the group—could
+make their already demonstrated effects stronger and more effective, while letting us retain the social comfort of private
+interventions that participants valued.
+4
+
+PART 2: VIRTUAL CO-HOST IMPLEMENTATION AND EXPLORATORY LAB STUDY
+
+We extracted two major design insights from the ideation sessions. A virtual co-host should (1) proactively solicit
+feedback from select meeting participants to inform its interventions and (2) intervene with non-intrusive, gentle,
+private feedback. Participants suggested concrete ways in which these insights could be instantiated in a system.
+Guided by their suggestions, we implemented a prototype rule-based virtual co-host system and evaluated it in an
+exploratory lab study. To satisfy the first design insight, we organized the virtual co-host’s design around the “Observe,
+Ask, Intervene” (OAI) framework adapted from D6’s “trigger, message, call-to-action” idea. To satisfy the second design
+insight, we selected interventions for the “Intervene” phase that were non-intrusive, gentle, and private.
+Our evaluation focused on whether key premises justifying our design insights would be borne out empirically at
+each stage of the virtual co-host’s behavior in OAI. Specifically, we sought to determine whether each phase of OAI
+would be acceptable to users and effective at helping the system achieve its functional purpose. (We only considered
+acceptability for “Observe” given that AI inference’s effectiveness is already well studied [64, 71].)
+The first design insight’s feasibility relied on user reactions in the “Observe” and “Ask” phases. To proactively solicit
+feedback, we must be able to observe for signals of a non-inclusive meeting, and react to those signals by asking
+questions mid-meeting. Users should provide honest information in response. The second design insight’s feasibility
+relied on user reactions in the “Intervene” phase. To be worthwhile, private and gentle interventions should lead to
+changes in behavior that improve the meeting. Each stage in this process must independently be acceptable to users as
+well, if not preferable. In Figure 3, we provide a complete summary of OAI, key premises about each phase we sought
+to elucidate, and their relation to our two major design insights.
+Our design insights encompass an expansive design space—e.g., we could think of many plausible interventions that
+would be non-intrusive, gentle, and private. We therefore opted for a primarily qualitative exploration, supplemented by
+descriptive quantitative data. This let us go beyond simply understanding the effects of our particular implementation.
+Knowing both if and why key premises underlying OAI are (not) correct would let us develop a rich understanding of
+the overall design space, which is preferable for this kind of formative study.
+Our implementation instantiated design insights only as needed to adequately evaluate them. Similar to a “Wizard of
+Oz” experiment [24], we selectively withheld information about how the system really works to understand how users
+might react to a robust version of the system. We note these decisions throughout the system description, which is
+organized around OAI’s three phases.
+4.1
+
+Virtual Co-host Implementation
+
+4.1.1
+
+Observe.
+
+The virtual co-host begins each meeting by introducing itself and letting everyone know who the host is. It tells users it
+8
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Fig. 3. The “Observe, Ask, Intervene” (OAI) framework around which we designed our system, and the corresponding key premises
+about users we sought to test in each phase of the framework. These premises bear on the feasibility of our two major design insights:
+proactively soliciting feedback and intervening gently/privately.
+
+will be “observing conversational dynamics” and may reach out later in the meeting (Figure 4). To inform its Ask and
+Intervene phases, the virtual co-host observes and records each participant’s cumulative speaking time at 1-second
+intervals. While the virtual co-host only observes speaking times, we chose to not have it tell meeting participants what
+information it collected. We left the phrase “observe conversational dynamics” vague because we wanted to understand
+whether participants would feel a “watching-eye” effect [44] when being observed by the co-host if they did not know
+what info it was collecting (e.g., tone, sentiment, interruption patterns, etc.), and whether adding the Ask phase would
+mitigate or exacerbate those concerns.
+For the purposes of our study, we used over-inclusive rule-based triggers for the Ask phase. We were most interested
+in the efficacy of the Ask and Intervene phases and did not want the Observe phase to act as a bottleneck. The goal
+was to ensure the virtual co-host would wait for some minimal level of inequality to manifest but always proceed to
+the Ask phase even if no substantial inequality was detected. Future iterations could use more advanced AI to select
+effective Observe rules; however, we did not see this as necessary for testing the concept in a controlled lab environment.
+Therefore, the virtual co-host moves to the Ask phase if:
+(1) at least 8 minutes have elapsed, and a non-host participant has spoken more than twice the average or less than
+half the average, or
+(2) half the meeting time has elapsed.
+The latter rule ensured that the Ask phase would always be triggered by minute 15 of each 30-minute lab study
+meeting. This would ensure that under-participators had a chance to answer the virtual co-host’s questions and that
+enough time would be left for interventions to affect the meeting.
+4.1.2
+
+Ask.
+
+The virtual co-host identified anyone with below-average speaking time as an under-participator. We, again, used
+9
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+Fig. 4. Screenshot of the co-host’s intro message (sent to all participants shortly before start of the meeting) and first meeting
+assessment question (sent to under-participators several minutes later). Participants could respond to questions directly in text-based
+chat.
+
+over-inclusive criteria so more participants would receive the virtual co-host’s questions (Figure 4), letting us understand
+user reactions to being asked for feedback by an AI co-host. Under-participators were then asked:
+(1) Have you felt able to express yourself, put forward your own ideas, and contradict others when necessary?
+(2) Have you felt inhibited from participating in the discussion because of the behavior of other meeting members
+(other than the host)?
+(3) Is there any feedback or advice you’d like me to anonymously pass on to the host?
+Questions 1 and 2 were adapted from Davison’s revalidated meeting assessment instrument [25] to ensure they
+captured common meeting problems, selecting the questions that closely matched our outcomes. Participants could
+respond to the virtual co-host by typing their answers in a direct chat message. The first two questions required a yes
+or no answer. For the third, participants could either type a free-response message or reply with “no”. When given
+unsupported input, the virtual co-host would reply that it did not understand, prompting participants to try again.
+A “no” answer to Question 1 activated the host intervention. A “yes” answer to Question 2 activated both the host
+and over-participator interventions. Note that we decided to include the host intervention if any behavioral change
+was needed since the host is central to how a meeting runs [47, 55, 72, 77, 78]. In some meetings, multiple people
+received the questions from the virtual co-host, in which case any single negative response activated the corresponding
+intervention(s).
+To minimize distraction, we made the virtual co-host easy to ignore in the Ask stage; if the user does not reply, it does
+nothing. The co-host also provides minimal detail about its interventions; after receiving a negative assessment, it lets
+the user know it will intervene but does not tell them how. We reasoned that an OAI system for meetings would need to
+be minimally distracting, and should therefore operate with minimal oversight (like a human co-host would). Aligning
+our system’s design with this principle let us understand whether a realistic level of user interaction—quickly soliciting
+10
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+users’ perspectives, rather than giving them full insight into and control over the virtual co-host’s behavior—would
+give us the expected benefits of interactivity and be acceptable to users.
+4.1.3
+
+Intervene.
+
+If the host intervention was activated, the virtual co-host sent the host a message indicating a meeting problem and
+recommended strategies for facilitating more inclusively. The message varied based on which question prompted the
+intervention, but always contained a bar chart with information about each member’s time spoken, in accordance
+with D2 and D6’s ideas. Houtti et al. [42] found that under-participators often become “invisible” in virtual meetings,
+thereby favoring over-participators being engaged in conversation. We therefore designed this visualization to make
+under-participators the most visible to the meeting host (Figure 5a). Hosts occupy a special role that often requires
+them to speak more than the average person in the meeting. Therefore, the visualization did not include their speaking
+time, as we did not want to encourage the facilitator to step back from their responsibilities.
+The virtual co-host considered the person who spoke the most an over-participator. This meant an over-participator
+might be identified even in a highly equal meeting; we once again selected over-inclusive criteria that were appropriate
+for our study objectives (understanding reactions to the virtual co-host’s interventions). We also reasoned that an overinclusive system would trigger on potential false positives (over-participation identified in a good meeting), allowing
+us to explore the acceptability of soliciting feedback when a meeting is going well. To catch situations with multiple
+over-participators, any other person who spoke more than twice the average was also considered an over-participator.
+This rule was never triggered, so each meeting had a single over-participator designated.
+If the over-participator intervention was activated, the virtual co-host told over-participators they should let others
+contribute more and gave suggestions for improving their behavior. Unlike hosts, over-participators received different
+information and visualizations, about their speaking time relative to the average of all other non-host meeting
+participants (Figure 5b). We reasoned that users frustrated with an over-participator were unlikely to feel comfortable
+with them having privileged access to every participant’s exact speaking time. Doing so might also give them information
+with which to criticize under-participators for not contributing—a dynamic we would not want any system to encourage.
+Targets of the virtual co-host’s interventions received an updated visualization every 4 minutes to encourage
+continued awareness of their (non-)compliance with the norms it expressed. We extensively piloted the visualizations
+to make sure they were visually salient and easy to understand. Unlike under-participators in the Ask stage—who
+would stop receiving messages if they ignored the virtual co-host—those receiving interventions had to tell the co-host
+to “stop” if they wanted to stop receiving messages from it. To prevent interruptions and ensure receivers did not miss
+the virtual co-host’s messages, messages were queued and sent after the receiver’s microphone had been inactive for at
+least 5 seconds.
+4.2
+
+Technical Details
+
+The virtual co-host was implemented as a Discord bot using Discord.py. Discord is a free video chat system with over a
+hundred million users [1]. It is often used for student project teams, course spaces, and gaming. The virtual co-host
+used Selenium and custom Javascript to track participants’ speaking times in real-time by monitoring elements in
+Discord’s web browser interface. It communicated with participants through direct messages.1 In addition to text,
+messages contained visualizations generated with R/ggplot2. Images are sent in their full dimensions through Discord
+1 Discord displays direct message notifications through a pop-up bubble on a sidebar, showing who sent the message and how many messages were sent.
+The user can click the bubble to open a direct message interface with the sender. This is similar to clicking to open chat in other VC software. When
+finished, they can go back to the meeting interface by clicking the meeting server’s bubble in the same sidebar.
+
+11
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+(a) Host message example
+
+(b) Over-participator message example
+Fig. 5. Examples of intervention messages from the virtual co-host. The virtual co-host notified participants of issues in the meeting,
+provided suggested actions, and included speaking time visualizations. Host-targeted visualizations made under-participators more
+visible by placing those who spoke least at the top and scaling name size inversely with speaking time.
+
+12
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+(not as thumbnails or downloads like in other VC software). Participants in a pilot study meeting reported no difficulty
+noticing and seeing the co-host’s visualizations.
+4.3
+
+Exploratory Lab Study Methods
+
+Students at several US-based institutions were invited to sign up to participate in our study, alone or in groups of up to 3.
+Our institution’s IRB reviewed and approved this study. Recruitment was done through in-person class announcements,
+a departmental research pool, and emails to institutional/departmental mailing lists. Experiment sessions had 4 to 7
+participants. Each participant was compensated $20 for completing the study. If participants signed up in a group, they
+were guaranteed to be in the same session. This setup ensured that in every session, most participants knew at least
+some participants, but no participant knew everyone—better approximating many group work dynamics.
+Our study used a between-subjects design [19], which satisfied our research objectives while minimizing demand on
+participants’ time. This approach let us reliably recruit enough participants to obtain deep qualitative insights (our
+primary objective) and quantitative data to supplement those insights.
+We assigned groups to conditions randomly, except in cases where we needed to maintain balance between conditions.
+For example, we manually assigned two groups to the treatment condition following three random assignments to
+the control condition in a row. We started with 5 control group sessions (𝑛 = 28) and 5 treatment group sessions
+(𝑛 = 29). The virtual co-host was only present in treatment groups; control groups had no exposure to the system
+whatsoever. In the 5 treatment sessions, the virtual co-host’s visualization- and feedback-based interventions were
+only triggered twice. (One intervention was correctly triggered, while the other resulted from a participant input
+error.) In another meeting, the host received positive free-form feedback passed anonymously from another participant,
+but no visualizations or guidance from the virtual co-host. It became apparent that gathering sufficient data on the
+system’s interventions would not be feasible without a significantly larger sample size. Therefore, in two additional
+treatment groups, researchers manually triggered the interventions (minus the free-form feedback) regardless of
+under-participators’ meeting assessments (𝑛 = 11, bringing the total treatment group to 𝑛 = 40). This gave us more data
+with which to develop a rich understanding of user reactions to the “Intervene” phase.
+Each session was structured as follows:
+
+Fig. 6. Summary of exploratory lab study methods, analysis objects, and outputs.
+13
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+• Icebreaker: Two researchers facilitated a short icebreaker activity. Participants were asked to share their names
+and one thing they enjoy doing.
+• Solo Activity: Participants were given a worksheet to complete the Lost at Sea activity [13], a group work task
+used in prior work (e.g. [21, 29, 43, 58]). In this activity, participants are given a hypothetical scenario where they
+are on a lifeboat in the sea and asked to rank 15 items in order of importance for survival. We selected this task
+in part because it does not require equal participation (and could be completed alone). Participants completed
+this activity solo for 10 minutes to allow everyone adequate time to come up with their own ideas. (Timed, 10
+minutes.)
+• Group Activity: A meeting host was selected at random and was instructed to lead the process of producing a
+group answer for the Lost At Sea activity. In treatment groups: the virtual co-host joined the meeting and
+introduced itself (Figure 4). The facilitating researcher alerted participants to the co-host’s presence to ensure
+they were aware of it and how it communicated. We wanted to see how participants would react to the virtual
+co-host, so we did not give any instructions on how they should respond to its messages. (Timed, 30 minutes.)
+• Post-study Questionnaire: Participants were given a Qualtrics survey containing Davison’s meeting assessment
+instrument [25, Section A.1], which assesses meetings on five constructs: Communication, Discussion Quality,
+Status Effects, Teamwork, and Efficiency2 . People in treatment groups assessed how distracting the virtual
+co-host was on a 5-point Likert scale.
+• Semi-structured Interviews: A subset of participants who experienced the co-host’s Ask or Intervene phases
+were invited for follow-up interviews (10 under-participators, 3 over-participators, and 5 hosts; 𝑛 = 18), where
+we solicited in-depth reactions to the virtual co-host. Interviews lasted on average about 13 minutes.
+Analysis: We analyzed follow-up interviews using inductive thematic analysis. We generated open codes for each
+unique participant statement, conducted axial coding to group-related codes, and concluded with selective coding
+to identify major themes and outcomes. We recorded audio and video of the group activities to assist in analysis.
+Participants were notified in the consent form and before the icebreaker that parts of the study would be recorded. To
+supplement the qualitative analysis, we conducted statistical tests on questionnaire responses. We report descriptive
+statistics where appropriate.
+4.4
+
+Exploratory Lab Study Results
+
+We organize our findings by OAI’s three steps. Recall that we wanted to understand whether and how a virtual co-host
+could be designed to be both acceptable (i.e., users like the system) and effective (i.e., it works as intended). Therefore,
+we articulate how our findings relate to acceptability and effectiveness. We address only acceptability for “Observe”
+since the effectiveness of AI inference in VC meetings is already demonstrated by prior work (e.g., [64, 71]).
+Each interview participant’s anonymous ID consists of a letter—H, U, or O indicating they were a host, underparticipator, or over-participator. For example, H1 was a host and U1 was an under-participator, though they may not
+have been in the same meeting. When relevant, we specify in text that participants were in the same meeting. We
+lightly edited participant quotes for brevity and clarity.
+4.4.1
+
+Observe .
+
+2 Our survey erroneously omitted the last two items in the instrument (E1 and E4), both of which pertain to the Efficiency construct. We, therefore, omit
+
+the Efficiency construct from our statistical results. Excluding this construct does not change the overall interpretation of our findings. Our analysis of
+questions E2 and E3 further supports this interpretation and is included in a Supplemental table S1.
+14
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Acceptability:
+No negative effects of being observed by the co-host.
+In interviews, participants reported no negative feelings about the virtual co-host’s presence. The virtual co-host
+joined the meeting as a participant—it had its own user tile just like other meeting participants—and it sent an
+introductory message telling participants it would “observe conversational dynamics.” U10, for example, recalled feeling
+that “it was just kind of there” and that they did not think about it until it messaged them. U6 said “my focus wasn’t
+entirely on it.” Our results connect to prior work that the experience of a “watching-eye” effect is context-dependent [44],
+and show that AI agents may not have this negative effect in virtual meetings even if they are visually presented as
+attendees with their own user tiles.
+
+4.4.2
+
+Ask .
+
+Acceptability:
+Engaging with the virtual co-host was generally positive.
+Participants indicated that receiving questions from the virtual co-host was a generally positive experience. U5
+appreciated that the co-host’s questions helped validate their negative feelings about the meeting. “I was already feeling
+frustrated, so it was good to validate that.” Knowing that the co-host would share the feedback did not change things.
+U6 guessed that giving the virtual co-host a negative response would cause it to message the host, but recalled that this
+made them “not particularly uneasy; maybe 10%.“
+Engaging with the virtual co-host was minimally distracting.
+Participants’ subjective evaluations of distraction also showed a willingness to engage, and some participants were
+not bothered by the co-host. However, a few participants found the virtual co-host distracting and worried that if they
+responded negatively, “it’s going to talk to me more.” (U3) In the post-study questionnaire, participants in meetings
+with the virtual co-host were asked if “the virtual co-host was distracting” on a 5-point Likert scale. For the 17 underparticipators who were asked questions by the virtual co-host, only 4 participants “Agreed” (3 participants) or ”Strongly
+Agreed” (1) with that statement. Conversely, 10 said they “Strongly Disagreed” (5) and “Disagreed” (5) with the co-host
+being distracting (see Figure 7). This suggests that most did not find the virtual co-host distracting, but the variation
+supported our decision to make the virtual co-host’s questions unobtrusive.
+Asking mitigated concerns about accuracy.
+Almost all interviewees said they preferred being asked before interventions. We asked under-participators their
+opinions on having the virtual co-host ask before intervening. U8 responded that “I would still prefer [the co-host] to ask
+questions... sometimes expressions just aren’t communicating what you’re actually feeling.” U2 similarly worried that if
+the system intervened without asking first, it “might be wrong, and then it negatively impacts the person” on behalf of
+whom it is intervening. Participants worried that the AI might inaccurately infer meeting issues where there are none
+and intervene inappropriately. Asking mitigated this concern, confirming our design intuitions and aligning with other
+human-AI studies [14, 49, 81].
+15
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+Asking let participants retain agency.
+We wondered if asking might have other advantages, so we asked participants to assume the virtual co-host
+could perfectly assess their internal states. Participants still preferred for the virtual co-host to solicit explicit
+meeting assessments. U8 said “I like retaining agency, so I would still prefer it to ask questions than try to analyze my face.”
+U9 echoed this, saying “there’s that part of autonomy that needs to be maintained, so I wouldn’t like the virtual co-host
+to notify the host without checking in with me first.” We conclude that OAI is useful for designing AI-based meeting
+interventions because it improves interventions based on imprecise proxy signals and preserves human preferences for
+agency over AI systems (consistent with Schmidt [73]). We return to this in the Discussion section.
+Effectiveness:
+Participants gave the virtual co-host accurate information.
+Participants reported being honest in their answers to the virtual co-host. U10 even remarked that “because it’s
+an inanimate being, I’d probably be more likely to give it a very honest answer.” This is consistent with prior work
+showing that people are more likely to disclose difficult information to virtual humans than real humans [59]. It also
+corroborates our ideation participants’ intuitions that AI agents can receive critical feedback with minimal discomfort
+to users, which may make them more effective than humans at gathering information about meeting issues.
+There was a drop-off in engagement with the co-host’s questions.
+Recall that participants reported minimal distraction from the virtual co-host’s questions. However, we saw a drop-off
+in response rate as more feedback was requested. Of the 17 under-participators who received questions from the
+virtual co-host, 14 answered at least one of the questions, 11 answered the first two, and only 7 answered all three.
+Further, the virtual co-host’s third question was free-form - of the 7 that answered it, only 1 provided unstructured
+
+Fig. 7. Agreement with the statement “the virtual co-host was distracting” by participants to whom the virtual co-host asked
+questions.
+16
+
+Observe, Ask, Intervene
+
+Construct
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+M (control)
+
+SD (control)
+
+M (treatment)
+
+SD (treatment)
+
+df
+
+t
+
+p
+
+Communication
+
+8.45
+
+3.37
+
+6.18
+
+2.96
+
+55.90
+
+2.89
+
+**0.005
+
+Discussion Quality
+
+17.24
+
+2.18
+
+17.10
+
+2.62
+
+65.11
+
+0.24
+
+0.81
+
+Status Effects
+
+7.83
+
+3.75
+
+6.05
+
+2.84
+
+50.19
+
+2.14
+
+*0.04
+
+Teamwork
+
+12.38
+
+1.86
+
+12.90
+
+1.79
+
+59.15
+
+-1.15
+
+0.25
+
+Table 2. Welch’s two sample 𝑡 -tests of user assessments on four of the five meeting quality constructs in Davison [25]. Participants
+who had the co-host present rated meetings better on all but one construct. 5-point Likert scale responses were summed within each
+construct to derive a corresponding value for each participant. Note that some of the constructs are worded positively while others
+are worded negatively [25, see A.1], so the “better” mean value for each row is indicated in bold.
+
+feedback to the host. The 6 other participants just said “no” to provide no feedback. On the one hand, this was surprising
+because multiple ideation session participants said they wanted to provide anonymous feedback to the host. However,
+participants may not be willing to take on more cognitive load during a meeting to avoid distraction.
+4.4.3
+
+Intervene .
+
+Acceptability:
+Participants appreciated socially comfortable interventions.
+As expected from ideation sessions, participants—both over- and under-participators—preferred that visualizations
+remain private because public visualizations would create social discomfort. O1 worried that visualizations “could
+lead to feelings of embarrassment if it’s broadcasted to everybody.” This may seem self-interested coming from an
+over-participator, but under-participators shared this concern:
+“That puts people on the spot of like, shoot, I’ve been talking too much or too little. If it’s just to the host, they
+can make space for the person without calling them out.” (U6)
+U2 similarly said: “when you give it to everyone, everyone will just speak less and then no one is talking.” Even when
+frustrated with an uninclusive meeting, U5 worried that “if it’s a shared display, it might make some folks feel uneasy.”
+The host has a special mandate.
+Recall that we selected the host for each meeting at random. Despite this, participants were comfortable with the
+host having privileged information about everyone’s exact speaking times:
+Giving it to the host makes it feel like it’s a tool for the host to care for everyone, whereas when it’s presented
+to everyone it feels like a monitoring device of your performance. (H3)
+Non-hosts echoed this. U2 reasoned that the host has “a mandate to make sure everyone has the room to speak.” O1
+expressed that the host should receive private feedback and visualizations “because they have responsibilities over other
+people.” Importantly, U3 cautioned that “if you have a boss who doesn’t like you, they can use it against you,” indicating
+that users’ comfort might depend on the meeting host demonstrating positive intentions.
+17
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+Effectiveness:
+Groups with the virtual co-host rated meetings better.
+Participants in treatment groups rated meetings better overall (Table 2). While we would expect this to mean meeting
+outcomes were improved by the virtual co-host’s interventions, our findings on effectiveness paint a different picture.
+Participants paid less attention to interventions than to questions.
+Even though the virtual co-host’s interventions did not require active interaction (unlike the co-host’s questions),
+participants who received interventions varied much more in their desire to redirect attention to its messages. H5 said
+“it was just another thing to look at when there were a lot of things going on.” H4 did not read the messages “to make sure I
+was staying focused”, but did look at the visualizations and could recall the information in them. The other two hosts, H1
+and H2, reported paying close attention to the information in the virtual co-host’s messages. H2, for example, “skimmed
+through the suggestions”, which served as a “quick reminder that I need to actively pull people into this conversation”.
+H1 read the co-host’s instructions for how to stop its messages, but “chose not to stop it just because I still think they’re
+helpful.”
+Only 1 of 3 over-participators reported looking at the virtual co-host’s messages, compared to 4 of 4 hosts. Despite
+getting reminders from the virtual co-host every 4 minutes, 2 of 3 over-participators missed all its messages. This is
+likely because they were singularly focused on the meeting goals, or perhaps, not focused on the overall tenor of the
+meeting and goals of inclusion. This suggests that over-participator interventions may need to be more prominent,
+harder to ignore, or tailored to their contexts.
+Participants rationalized away the virtual co-host’s feedback.
+Despite finding co-host messages helpful, hosts did not feel compelled to act on the recommendations. H1 explained
+that the virtual co-host emphasized the value of running meetings inclusively, but that they were already being inclusive
+anyway:
+It wasn’t a huge change for me. When you’re leading a meeting, one of the most important parts is getting
+everybody to speak, so I’ve always emphasized that.
+In this case, H1’s positive evaluation of the meeting may have been accurate; in their meeting, U4 was the largest
+under-participator and did express that they thought the meeting was going well, saying “I did not need to add my
+voice” in our follow-up interview. However, it is not clear that H1 could intuitively know U4’s meeting experience,
+given that U4 had only spoken for 10 seconds at the time of intervention (over 8 minutes into the meeting). That H1
+maintained a positive self-assessment despite the virtual co-host’s assertion that “some people have not felt comfortable
+expressing themselves” is consistent with what we observed across participants.
+During another session, the facilitating researcher noticed that H4 was moving quickly through the activity items
+without allowing time for others to interject—H4’s session was shortest by far (approximately 13 minutes, compared
+to the median meeting length of 28 minutes). H4 also spoke the largest percentage of the meeting compared to other
+hosts (68.7%). When asked about the value of including an under-participator in the meeting as the virtual co-host
+recommended, H4 responded that “I feel like, in that scenario, if [person] had something to say, [they] would have said it.”
+Indeed, H4 argued that they were doing a good job consulting other meeting participants:
+18
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+“Every time I was trying to make a decision in the meeting I would ask people what they thought. I didn’t feel
+that anybody was hogging the talking time.”
+The one over-participator who did see the virtual co-host’s messages exemplifies how outside perceptions of underparticipators’ meeting experiences are often inaccurate in self-serving ways. O1 rationalized away the virtual co-host’s
+feedback:
+“So when I got the messages saying I might be speaking a little bit more, I was like... I feel like I’m being fair
+to people and asking for input. I’m talking, but I’m also conceding some of my opinions to other people.”
+Meanwhile, U5 expressed frustration with O1:
+“People were being very rapid-fire, and they weren’t leaving a lot of time for discussion. It just kind of seemed
+like, is everyone fine with this?”
+Despite reminders from the virtual co-host indicating problems in the meeting, participants mostly ignored its
+constructive feedback and suggestions. This can be explained by the psychological literature on cognitive dissonance [37],
+which shows that humans may re-orient their beliefs to maintain psychological comfort. That participants so consistently
+engaged in cognitive dissonance here was somewhat surprising given ideation session participants’ intuitions and prior
+research where awareness feedback successfully changed over-participators’ behaviors [27]. We return to this in the
+Discussion section for additional analysis.
+Low social pressure from AI is the most plausible cause of our interventions’ failures, consistent with recent work
+by Vollmer et al. [86] finding that robots could not subtly peer pressure adults as effectively as other adults could. Recall
+that some of our interventions were artificially triggered by researchers. Could hosts and over-participators have simply
+ignored the feedback because they (correctly) intuited its disconnect from real meeting conditions? The example of O1
+complicates this interpretation; O1 rationalized away feedback even when it was informed by U5’s deep frustration.
+Such lack of insight into others’ experiences is consistent with recent work by Houtti et al. [42], who note that meeting
+leaders are often completely unaware when their meeting facilitation decisions make others feel excluded. Further, it is
+difficult to imagine the same feedback from a human peer failing to override O1’s mistaken assumption in this case—or
+even accurate assumptions in other participants’ cases. Indeed, the famous Asch conformity experiments [8] showed
+that people can even be influenced to give an obviously incorrect answer to a question if it conforms to others’ answers.
+In light of the virtual co-host’s ineffectiveness, our finding that it improved meeting assessments suggests that its mere
+presence, and perhaps its questions3 , primed participants to rate meetings better, even if no gains were seen in meeting
+quality. Our conclusion here follows from recent work noting the presence of a robust AI “placebo effect” [51]. This
+highlights an important issue, which we also return to in the Discussion: deploying AI systems can make participants
+feel better about meetings even if they have no meaningful effects on meeting behaviors.
+4.5
+
+Summary
+
+Most of the key premises underlying our design insights were borne out in the evaluation. AI systems can (and the virtual
+co-host did) proactively solicit feedback during meetings. Gentle and private interventions showed more mixed results;
+the specific interventions we employed were acceptable for the reasons we anticipated (maintaining anonymity and
+3 Our quantitative results do not meaningfully change when we compare control groups against treatment groups where the co-host was present but did
+
+not intervene with visualizations and feedback. (See Table S2.) Alongside the fact that most participants did not receive interventions in the first place,
+this supports our assertion that the co-host’s presence or questions, not its interventions, improved meeting perceptions.
+19
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+social comfort), but did not improve participants’ meeting behaviors. Our qualitative findings shed light on underlying
+reasons, which we now discuss alongside other takeaways.
+5
+
+DISCUSSION
+
+Our findings demonstrate the OAI framework’s potential in helping us design acceptable and effective AI systems
+for meeting facilitation. We highlight contributions of the OAI framework as a whole and takeaways from the mixed
+results of our specific intervention strategy. We synthesize our findings alongside prior work to suggest ways in which
+future interventions could be more effective, while retaining the features of our specific interventions that made them
+acceptable to participants.
+While our ideation sessions focused on a system to make VC meetings more inclusive, we believe our findings can
+provide more general guidance. Therefore, the first two Discussion subsections consider the general design implications
+of findings on the Ask and Intervene steps in OAI. (We do not focus on Observe given the extensive and high-quality
+prior work on AI observation and inference—e.g. [44, 54, 64, 71].) We then highlight implications for design to mitigate
+inequities in meetings.
+5.1
+
+Ask
+
+5.1.1 Asking makes AI inferences more acceptable and more accurate. Designing the virtual co-host to ask questions
+mid-meeting conflicted with our intuition to minimize distractions. Indeed, Liao et al. [57] found that users dislike
+unsolicited proactive interaction from an automated agent, especially if they have busy work schedules. However, we
+reasoned this aversion may not apply in the VC context where users already expect synchronous engagement with
+others verbally and through text-based chat. Enacting this user preference in our implementation let us test whether
+similar barriers would materialize in such contexts.
+Our results suggest proactive “asking” during synchronous group work actually makes AI systems more acceptable.
+When asked to choose between a virtual co-host that asks questions and one that simply intervenes autonomously, all
+but one under-participator preferred the former—even after having just experienced a meeting in which they had the
+burden of answering its questions. Preferences were driven by improved sense of agency and reduced concerns about
+accuracy.
+Accuracy was a major concern for users in prior work, and asking provides a means of overcoming it. A user’s
+subjective impression of their inclusion in a meeting is more reliable than what an algorithm could produce by analyzing
+their face or speech. This could be used to augment AI inferences. For example, MeetingCoach’s post-meeting dashboard
+shows a breakdown of a user’s tone throughout the meeting [71]. What if MeetingCoach were designed to ask assessment
+questions when a speaker had a negative tone? This would enable the system to confirm AI inferences before acting
+on them, overcoming a key limitation of AI systems and making it more acceptable. Explicit responses could also be
+displayed to users alongside inferential data to substantiate inferences.
+5.1.2 Design guidelines for asking. Our results suggest several design guidelines for systems that ask questions during
+meetings:
+• Systems should distribute the burden of answering across multiple users, rather than just a single one. When
+possible, interventions should not be contingent on getting answers to all questions.
+20
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+• As expected, it was easier to get the attention of under-participators than over-participators through text-based
+chat. Systems that target middle- or over-participators will have to do more work to make questions
+visually prominent and difficult to miss.
+• Despite ideation session participants wanting the ability to give free-form feedback, participants in our meetings
+rarely gave feedback mid-meeting. Questions should be yes-or-no, to minimize cognitive burden. We
+hypothesize that Likert scale questions can be considered if the granularity justifies the likely reduction in
+response rate.
+5.2
+
+Intervene
+
+5.2.1 Effective interventions should make social pressure more salient. By observing the effects of speaking time
+visualizations in meetings, DiMicco et al. [27] concluded that group awareness feedback will cause individuals to selfregulate and conform with the feedback’s implied norms. Our virtual co-host made normative expectations more explicit;
+it directly messaged over-participators and hosts to indicate when they were not meeting normative expectations. Yet
+its constructive criticism and suggestions fell mostly on deaf ears. Importantly, DiMicco et al.’s meeting visualizations
+differed in that they were shared among all meeting participants.
+We conclude that awareness feedback in meetings likely achieves most of its effects by augmenting perceived
+normative pressure. Individuals inherently understand that over-participating can lead others to judge them negatively.
+Making the judgment more salient (by having a public speaking display) is more effective than making the overparticipation more salient (in our case, by having an AI agent provide private feedback and visualizations). We speculate
+that highlighting normative pressure from others reduces the risk of cognitive dissonance [37] because it does not
+require users to accept that critical information about themselves is accurate—only that others may perceive it as
+accurate. Awareness feedback interventions that seek to influence meeting participants’ behavior should therefore be
+designed to emphasize the possibility of judgment from peers.
+There is a fundamental tension here: users prefer systems that minimize social pressure, but social pressure is needed
+to prompt behavior change. This tension is at the heart of why our interventions failed to change participants’ behavior.
+However, future systems can be creative in balancing these concerns. For example, we could take a phased approach
+that relies on the threat of public interventions—e.g., where participants are told that private interventions will become
+public only if not acted on. This would maintain social comfort, while incentivizing users to change their behavior to
+continue maintaining social comfort. Alternatively, making participants aware that the co-host is acting on behalf of
+another meeting participant could reduce the risk of cognitive dissonance. AI feedback would be understood to reflect a
+real human’s assessment, prompting behavior change, while still minimizing social pressure because the feedback is
+delivered indirectly. These interventions have potential in theory, and should be empirically tested in future work.
+5.2.2 Computers are social actors with less social pressure. Our findings build further on Nass et al.’s seminal work
+demonstrating that humans subconsciously interact with machines as if they were social beings [65]. Our results
+suggest that AI agents cannot apply normative pressure to the same degree as humans situated in a similar social role,
+making it more difficult for them to overcome psychological biases like cognitive dissonance [37].
+In cases where normative pressure is needed, we should design AI systems to communicate desired norms more
+aggressively. For example, our virtual co-host could have been more effective if it prompted participants to explicitly
+acknowledge the norm violations—e.g., by preventing them from un-muting until they acknowledged the feedback and
+their intention to act on it. Alternatively, AI systems could rely on other humans to give their interventions normative
+21
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+weight. Our results suggest, for example, that an AI fitness accountability coach might not be as effective as a human
+coach even if it competently performed all the same functions. This system could rely on normative pressure from
+other humans by, e.g., sharing the user’s progress with their friends (just as many modern fitness apps do).
+While low normative pressure is a limitation of AI agents in the intervention use-case, it also could be an advantage
+when we want to minimize normative pressure. Soliciting meeting assessments is one case—recall that one of our
+participants said it was easier to give the virtual co-host negative feedback because it was virtual. This strength can be
+leveraged in other domains where giving feedback is difficult. For example, Google’s Q&A tool for all-hands meetings,
+which combines and summarizes employee questions, reportedly doubled the number of employees contributing
+feedback [68].4 Future work could explore other applications of AI as a means of facilitating the exchange of feedback
+in groups.
+5.2.3 Positive priming can make ineffective interventions seem effective. The virtual co-host’s positive priming effects
+demonstrate the imperative to measure systems’ effects on meetings based on tangible outcomes, self-reported subjective
+data, and in-depth qualitative inquiry. In its current form, we expect our system would marginally improve real workers’
+subjective meeting experiences despite not truly improving meeting behaviors in any meaningful way.
+Researchers and practitioners should be mindful of priming when users are involved in the design process—e.g.,
+through value-sensitive design [34], user-centered design [3], participatory design [79], or other methods—especially
+when evaluating systems that seek to challenge users or alter their behavior. Recall that following participants’
+preferences to intervene privately made our system both more acceptable and less effective. It is not entirely surprising
+that participants designed a system they liked, and that did not sufficiently constrain their negative behaviors. We
+hypothesize that systems designed with user involvement are more likely to see positive subjective outcomes alongside
+negative/neutral objective outcomes, though more work is needed to confirm or reject this hypothesis.
+Importantly, it may not be sufficient to consult more (or more diverse) stakeholders. Recall that even under-participators
+preferred interventions to minimize others’ social discomfort. This may have been caused by vicarious embarrassment [52]—i.e., under-participators may feel uncomfortable with someone else being “called out” in their presence. Said
+another way, consulting the stakeholders who stood to benefit the most did not suggest different design conclusions.
+While this may be a limitation of user-centered methods (and should be investigated more), it should not deter us from
+involving users in the design process. Our systems should be both effective and acceptable, so subjective outcomes are
+still important to assess.
+5.3
+
+Implications for Future Work on VC Meeting Inclusion
+
+So far, our discussion has centered around the significance of our findings for designing AI-based meeting systems in
+general. We believe this will be valuable to researchers in CHI; however, our findings also include important takeaways
+about the specific problem of inclusion in meetings. We conclude by connecting our implications to this context. We
+offer these as methodological and design guidelines for future work on designing AI systems to make meetings more
+inclusive.
+5.3.1 High risk of cognitive dissonance. Recall that participants engaged in cognitive dissonance because our system
+could not apply sufficient social pressure. Future researchers should anticipate and design for this risk. Prior work in
+psychology extensively documents the self-serving bias—“a tendency for people to take personal responsibility for their
+4We should note that the tool has been criticized for “softening” questions to leadership. As evidenced by our findings, however, friendliness can be
+valued over directness in other organizational contexts.
+
+22
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+desirable outcomes yet externalize responsibility for their undesirable outcomes.” [80] Similarly, we expect that users will
+tend to externalize responsibility for adverse meeting outcomes, increasing the risk of cognitive dissonance when we
+seek to change behavior by surfacing their roles in making the meeting less inclusive.
+5.3.2 Surreptitiously perpetuating inequity. Our findings demonstrate the imperative for researchers and designers to
+evaluate systems’ effects holistically. In its current form, we imagine our virtual co-host would marginally improve real
+workers’ subjective perceptions of meeting inclusion and, in doing so, unintentionally exacerbate inequities by
+making people complacent. Why worry about meeting inclusion when we have an AI tool that mitigates it? (Except, of
+course, it did not.) Given how contextual, multi-faceted, and difficult-to-measure inclusion is, these conflicting effects
+can be difficult to identify unless we are looking for them. Thus, narrow evaluations risk leading us to design systems
+that surreptitiously perpetuate the very harms we intend to mitigate.
+6
+
+LIMITATIONS
+
+Our chosen methods, while appropriate for the questions we sought to investigate, have several inherent limitations.
+6.1
+
+Controlled Environment
+
+A lab study enabled us to compare the experiences of groups in a somewhat controlled environment, but real meetings
+are far from controlled and are therefore impossible to emulate perfectly. For example, we could expect that meeting
+leaders who feel a strong sense of responsibility over their team meetings might be more receptive to a virtual co-host’s
+negative feedback (and therefore less likely to rationalize its feedback away).
+Further, a lab study precluded us from examining use over time. In organizational settings, we might see hosts
+rationalize away feedback in the meeting itself, but then seek out feedback from under-participators after the meeting.
+This might in turn affect how they react to subsequent feedback from the virtual co-host. These limitations suggest
+avenues for further research, ideally in the form of field studies where AI-based systems that employ OAI are tested in
+real meetings over time.
+6.2
+
+Between-Subjects and Inter-Group Differences
+
+Due to our between-subjects design, differences in meeting assessments could simply reflect inherent differences
+between groups, rather than effects of the treatment. While random assignment accounts for this issue in theory,
+recall that we assigned participants pseudo-randomly—to ensure balance between conditions, then to create additional
+treatment groups with researcher-triggered interventions. While we see no obvious reasons this group assignment
+strategy could have systematically biased group composition, this possibility cannot be ruled out entirely.
+6.3
+
+Interactions Between OAI Phases
+
+Interactions between phases of OAI were beyond the scope of our study. When designing an OAI-based system, we
+should be mindful of how implementation decisions in one phase could affect reactions to an entirely different phase.
+For example, if Ask were timed to overtly follow specific behavioral cues, this could make Observe more salient to
+users such that they do experience the “watching-eye” [44] effect contra our findings. And as already mentioned, the
+genuineness of responses in Ask could change how people react to Intervene, especially if they intuit a disconnect
+between the AI’s interventions and real meeting conditions. Ideally, these and other interactions could be tested via 2x2
+factorial studies—but at the very least, they should be considered when designing other OAI-based systems.
+23
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+6.4
+
+Mo Houtti, et al.
+
+Other Cultural Contexts
+
+Our participants were all US-based English-speakers. Many of our findings may not transfer to other cultural contexts.
+For example, the “Ask” phase could plausibly fail to get honest responses in cultures with high power distance [41].
+Future work should consider this possibility when employing or studying OAI-based systems in cultural contexts that
+are substantially different from the one we focused on here.
+7
+
+CONCLUSION
+
+Through user-centered ideation sessions and an exploratory lab study, this work contributes details and operationalization of a new framework, “Observe, Ask, Intervene” (OAI), for designing AI tools to mediate synchronous group
+interactions. Our work provides guidelines for designing proactive AI agents to support group work, especially in the
+context of improving meeting inclusion.
+
+24
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+REFERENCES
+[1] [n. d.]. About Discord | Our Mission and Values. https://discord.com/company
+[2] Nicole Abi-Esber, Jennifer E. Abel, Juliana Schroeder, and Francesca Gino. 2022. “Just letting you know . . . ” Underestimating others’ desire for
+constructive feedback. Journal of Personality and Social Psychology 123, 6 (2022), 1362–1385. https://doi.org/10.1037/pspi0000393 Place: US Publisher:
+American Psychological Association.
+[3] Chadia Abras, Diane Maloney-Krichmar, and Jenny Preece. 2004. User-Centered Design. Encyclopedia of Human-Computer Interaction (2004).
+[4] Mark Adkins, Michael Burgoon, and Jay F. Nunamaker. 2003. Using group support systems for strategic planning with the United States Air Force.
+Decision Support Systems 34, 3 (Feb. 2003), 315–337. https://doi.org/10.1016/S0167-9236(02)00124-0
+[5] Airgram.io. [n. d.]. Airgram | AI Assistant for Automated Meeting Notes & Summary. https://www.airgram.io/
+[6] Saleema Amershi, Dan Weld, Mihaela Vorvoreanu, Adam Fourney, Besmira Nushi, Penny Collisson, Jina Suh, Shamsi Iqbal, Paul N. Bennett, Kori
+Inkpen, Jaime Teevan, Ruth Kikin-Gil, and Eric Horvitz. 2019. Guidelines for Human-AI Interaction. In Proceedings of the 2019 CHI Conference on Human
+Factors in Computing Systems (CHI ’19). Association for Computing Machinery, New York, NY, USA, 1–13. https://doi.org/10.1145/3290605.3300233
+[7] Robert Anson, Robert Bostrom, and Bayard Wynne. 1995. An Experiment Assessing Group Support System and Facilitator Effects on Meeting
+Outcomes. Management Science 41, 2 (Feb. 1995), 189–208. https://doi.org/10.1287/mnsc.41.2.189 Publisher: INFORMS.
+[8] Solomon E Asch. 1956. Studies of independence and conformity: I. A minority of one against a unanimous majority. Psychological monographs:
+General and applied 70, 9 (1956), 1. https://doi.org/10.1037/h0093718
+[9] Jeremy N. Bailenson. 2021. Nonverbal Overload: A Theoretical Argument for the Causes of Zoom Fatigue. Technology, Mind, and Behavior 2, 1 (Feb.
+2021). https://doi.org/10.1037/tmb0000030
+[10] Steve Benford, Chris Brown, Gail Reynard, and Chris Greenhalgh. 1996. Shared spaces: transportation, artificiality, and spatiality. In Proceedings of
+the 1996 ACM conference on Computer supported cooperative work (CSCW ’96). Association for Computing Machinery, New York, NY, USA, 77–86.
+https://doi.org/10.1145/240080.240196
+[11] Margaret Beranek, Catherine Beise, and Fred Niederman. 1993. Facilitation and group support systems. https://doi.org/10.1109/HICSS.1993.284182
+Pages: 207 vol.4.
+[12] Timothy W. Bickmore, Rebecca A. Silliman, Kerrie Nelson, Debbie M. Cheng, Michael Winter, Lori Henault, and Michael K. Paasche-Orlow. 2013. A
+Randomized Controlled Trial of an Automated Exercise Coach for Older Adults. Journal of the American Geriatrics Society 61, 10 (2013), 1676–1683.
+https://doi.org/10.1111/jgs.12449 _eprint: https://onlinelibrary.wiley.com/doi/pdf/10.1111/jgs.12449.
+[13] Elaine Biech. 2007. The Pfeiffer Book of Successful Team-Building Tools: Best of the Annuals. John Wiley & Sons. Google-Books-ID: _rKAA_FrtusC.
+[14] Reuben Binns. 2022. Human Judgment in algorithmic loops: Individual justice and automated decision-making. Regulation & Governance 16, 1
+(2022), 197–211. https://doi.org/10.1111/rego.12358 _eprint: https://onlinelibrary.wiley.com/doi/pdf/10.1111/rego.12358.
+[15] Silvia Bonaccio, Jane O’Reilly, Sharon L. O’Sullivan, and François Chiocchio. 2016. Nonverbal Behavior and Communication in the Workplace: A
+Review and an Agenda for Research. Journal of Management 42, 5 (July 2016), 1044–1074. https://doi.org/10.1177/0149206315621146 Publisher:
+SAGE Publications Inc.
+[16] Charles F Bond and Evan L Anderson. 1987. The reluctance to transmit bad news: Private discomfort or public display? Journal of Experimental
+Social Psychology 23, 2 (March 1987), 176–187. https://doi.org/10.1016/0022-1031(87)90030-8
+[17] Kim C. Brimhall, Erica Leeanne Lizano, and Michàlle E. Mor Barak. 2014. The mediating role of inclusion: A longitudinal study of the effects of
+leader–member exchange and diversity climate on job satisfaction and intention to leave among child welfare workers. Children and Youth Services
+Review 40 (May 2014), 79–88. https://doi.org/10.1016/j.childyouth.2014.03.003
+[18] Stephen Carradini, Kristen Getchell, Peter Cardon, Carolin Fleischmann, Jolanta Aritz, and James Stapp. 2024. Evidence-based recommendations for
+recorded-meetings policies. Business Horizons 67, 1 (2024), 83–92. https://doi.org/10.1016/j.bushor.2023.08.003
+[19] Gary Charness, Uri Gneezy, and Michael A. Kuhn. 2012. Experimental methods: Between-subject and within-subject design. Journal of Economic
+Behavior & Organization 81, 1 (2012), 1–8. https://doi.org/10.1016/j.jebo.2011.08.009
+[20] Chiyin Chen and Ningyu Tang. 2018. Does perceived inclusion matter in the workplace? Journal of Managerial Psychology 33, 1 (Jan. 2018), 43–57.
+https://doi.org/10.1108/JMP-02-2017-0078 Publisher: Emerald Publishing Limited.
+[21] Zenglo Chen, Robert B. Lawson, Lawrence R. Gordon, and Barbara McIntosh. 1996. Groupthink: Deciding with the Leader and The Devil. The
+Psychological Record 46, 4 (Oct. 1996), 581–590. https://doi.org/10.1007/BF03395186
+[22] M. J. Connor. 1994. Peer Relations and Peer Pressure. Educational Psychology in Practice 9, 4 (Jan. 1994), 207–215. https://doi.org/10.1080/
+0266736940090403 Publisher: Routledge _eprint: https://doi.org/10.1080/0266736940090403.
+[23] Ross Cutler, Yasaman Hosseinkashi, Jamie Pool, Senja Filipi, Robert Aichner, Yuan Tu, and Johannes Gehrke. 2021. Meeting Effectiveness
+and Inclusiveness in Remote Collaboration. Proceedings of the ACM on Human-Computer Interaction 5, CSCW1 (April 2021), 1–29. https:
+//doi.org/10.1145/3449247
+[24] Nils Dahlbäck, Arne Jönsson, and Lars Ahrenberg. 1993. Wizard of Oz studies: why and how. In Proceedings of the 1st international conference on
+Intelligent user interfaces. 193–200. https://doi.org/10.1145/169891.169968
+[25] Robert Davison. 1999. An instrument for measuring meeting success: revalidation and modification. Information & Management 36, 6 (Dec. 1999),
+321–328. https://doi.org/10.1016/S0378-7206(99)00026-9
+
+25
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+[26] Gianluca Demartini, Stefano Mizzaro, and Damiano Spina. 2020. Human-in-the-loop Artificial Intelligence for Fighting Online Misinformation:
+Challenges and Opportunities. IEEE Data Eng. Bull. 43, 3 (2020), 65–74.
+[27] Joan Morris DiMicco, Katherine J. Hollenbach, Anna Pandolfo, and Walter Bender. 2007. The Impact of Increased Awareness While Face-toFace. Human–Computer Interaction 22, 1-2 (May 2007), 47–96. https://doi.org/10.1080/07370020701307781 Publisher: Taylor & Francis _eprint:
+https://www.tandfonline.com/doi/pdf/10.1080/07370020701307781.
+[28] Sidney D’Mello, Rosalind W. Picard, and Arthur Graesser. 2007. Toward an Affect-Sensitive AutoTutor. IEEE Intelligent Systems 22, 4 (July 2007),
+53–61. https://doi.org/10.1109/MIS.2007.79 Conference Name: IEEE Intelligent Systems.
+[29] B. Dugan and E. Glinert. 2002. Task division in collaborative simulations. In Proceedings of the 35th Annual Hawaii International Conference on
+System Sciences. 10 pp.–. https://doi.org/10.1109/HICSS.2002.994541
+[30] Thomas Erickson and Wendy A Kellogg. 2000. Social translucence: an approach to designing systems that support social processes. ACM transactions
+on computer-human interaction (TOCHI) 7, 1 (2000), 59–83.
+[31] Tasha Eurich. 2018. The Right Way to Respond to Negative Feedback. Harvard Business Review (May 2018). https://hbr.org/2018/05/the-right-wayto-respond-to-negative-feedback Section: Difficult conversations.
+[32] Fireflies.ai. [n. d.]. Fireflies.ai | AI notetaker to transcribe, summarize, analyze meetings. https://fireflies.ai
+[33] Kathleen Kara Fitzpatrick, Alison Darcy, and Molly Vierhile. 2017. Delivering Cognitive Behavior Therapy to Young Adults With Symptoms of
+Depression and Anxiety Using a Fully Automated Conversational Agent (Woebot): A Randomized Controlled Trial. JMIR Mental Health 4, 2 (June
+2017), e7785. https://doi.org/10.2196/mental.7785 Company: JMIR Mental Health Distributor: JMIR Mental Health Institution: JMIR Mental Health
+Label: JMIR Mental Health Publisher: JMIR Publications Inc., Toronto, Canada.
+[34] Batya Friedman, Peter H Kahn, and Alan Borning. 2001. Value Sensitive Design: Theory and Methods. (Dec. 2001).
+[35] Andreas Fügener, Jörn Grahl, Alok Gupta, and Wolfgang Ketter. 2021. Will humans-in-the-loop become borgs? Merits and pitfalls of working with
+AI. Management Information Systems Quarterly (MISQ)-Vol 45 (2021).
+[36] Michael T. Hannan and John Freeman. 1984. Structural Inertia and Organizational Change. American Sociological Review 49, 2 (1984), 149–164.
+https://doi.org/10.2307/2095567 Publisher: [American Sociological Association, Sage Publications, Inc.].
+[37] Eddie Harmon-Jones and Judson Mills. 2019. An introduction to cognitive dissonance theory and an overview of current perspectives on the theory.
+In Cognitive dissonance: Reexamining a pivotal theory in psychology (2nd ed.)., Eddie Harmon-Jones (Ed.). American Psychological Association,
+Washington, 3–24. https://doi.org/10.1037/0000135-001
+[38] Stephen C. Hayne. 1999. The facilitators perspective on meetings and implications for group support systems design. ACM SIGMIS Database: the
+DATABASE for Advances in Information Systems 30, 3-4 (Sept. 1999), 72–91. https://doi.org/10.1145/344241.344246
+[39] Tim Herrera. 2018. Why It’s So Hard to Hear Negative Feedback. The New York Times (March 2018). https://www.nytimes.com/2018/03/26/smarterliving/why-its-so-hard-to-hear-negative-feedback.html
+[40] Paul D. Hills, Mackenzie V. Q. Clavin, Miles R. A. Tufft, Matthias S. Gobel, and Daniel C. Richardson. 2022. Video meeting signals: Experimental
+evidence for a technique to improve the experience of video conferencing. PLOS ONE 17, 8 (Aug. 2022), e0270399. https://doi.org/10.1371/journal.
+pone.0270399 Publisher: Public Library of Science.
+[41] Geert Hofstede. 2011. Dimensionalizing cultures: The Hofstede model in context. Online readings in psychology and culture 2, 1 (2011), 8.
+https://doi.org/10.9707/2307-0919.1014
+[42] Mo Houtti, Moyan Zhou, Loren Terveen, and Stevie Chancellor. 2023. "All of the White People Went First": How Video Conferencing Consolidates
+Control and Exacerbates Workplace Bias. Proceedings of the ACM on Human-Computer Interaction 7, CSCW1 (April 2023), 1–25. https://doi.org/10.
+1145/3579597
+[43] Erzhen Hu, Md Aashikur Rahman Azim, and Seongkook Heo. 2022. FluidMeet: Enabling Frictionless Transitions Between In-Group, Between-Group,
+and Private Conversations During Virtual Breakout Meetings. In Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems
+(CHI ’22). Association for Computing Machinery, New York, NY, USA, 1–17. https://doi.org/10.1145/3491102.3517558
+[44] Yaou Hu and Hyounae (Kelly) Min. 2023. The dark side of artificial intelligence in service: The “watching-eye” effect and privacy concerns.
+International Journal of Hospitality Management 110 (April 2023), 103437. https://doi.org/10.1016/j.ijhm.2023.103437
+[45] Dennis Hummel and Alexander Maedche. 2019. How effective is nudging? A quantitative review on the effect sizes and limits of empirical nudging
+studies. Journal of Behavioral and Experimental Economics 80 (June 2019), 47–58. https://doi.org/10.1016/j.socec.2019.03.005
+[46] Rishi Iyengar. 2020. Zoom’s revenue soars 169% as people flock to service during pandemic | CNN Business. https://www.cnn.com/2020/06/02/tech/
+zoom-earnings-coronavirus/index.html
+[47] Ingrid Bronken Jakobsson and Tucker Woodham Brock. 2021. Energizing the “Zoom-bie” Experience: Understanding virtual meetings through the
+influence of speaking times on perceived meeting satisfaction. Master’s thesis. Handelshøyskolen BI.
+[48] Rachel Jug, Xiaoyin “Sara” Jiang, and Sarah M. Bean. 2018. Giving and Receiving Effective Feedback: A Review Article and How-To Guide. Archives
+of Pathology & Laboratory Medicine 143, 2 (Aug. 2018), 244–250. https://doi.org/10.5858/arpa.2018-0058-RA
+[49] Anna Kawakami, Venkatesh Sivaraman, Hao-Fei Cheng, Logan Stapleton, Yanghuidi Cheng, Diana Qing, Adam Perer, Zhiwei Steven Wu, Haiyi
+Zhu, and Kenneth Holstein. 2022. Improving Human-AI Partnerships in Child Welfare: Understanding Worker Practices, Challenges, and Desires
+for Algorithmic Decision Support. In CHI Conference on Human Factors in Computing Systems. ACM, New Orleans LA USA, 1–18. https:
+//doi.org/10.1145/3491102.3517439
+26
+
+Observe, Ask, Intervene
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+[50] Rafal Kocielnik, Daniel Avrahami, Jennifer Marlow, Di Lu, and Gary Hsieh. 2018. Designing for Workplace Reflection: A Chat and Voice-Based
+Conversational Agent. In Proceedings of the 2018 Designing Interactive Systems Conference (DIS ’18). Association for Computing Machinery, New
+York, NY, USA, 881–894. https://doi.org/10.1145/3196709.3196784
+[51] Thomas Kosch, Robin Welsch, Lewis Chuang, and Albrecht Schmidt. 2023. The Placebo Effect of Artificial Intelligence in Human–Computer
+Interaction. ACM Trans. Comput.-Hum. Interact. 29, 6 (Jan. 2023), 56:1–56:32. https://doi.org/10.1145/3529225
+[52] Sören Krach, Jan Christopher Cohrs, Nicole Cruz de Echeverría Loebell, Tilo Kircher, Jens Sommer, Andreas Jansen, and Frieder Michel Paulus. 2011.
+Your Flaws Are My Pain: Linking Empathy To Vicarious Embarrassment. PLOS ONE 6, 4 (April 2011), e18675. https://doi.org/10.1371/journal.pone.
+0018675 Publisher: Public Library of Science.
+[53] Vivian Lai, Samuel Carton, Rajat Bhatnagar, Q. Vera Liao, Yunfeng Zhang, and Chenhao Tan. 2022. Human-AI Collaboration via Conditional
+Delegation: A Case Study of Content Moderation. In CHI Conference on Human Factors in Computing Systems. ACM, New Orleans LA USA, 1–18.
+https://doi.org/10.1145/3491102.3501999
+[54] Moritz Langner, Peyman Toreini, and Alexander Maedche. 2022. EyeMeet: A Joint Attention Support System for Remote Meetings. In Extended
+Abstracts of the 2022 CHI Conference on Human Factors in Computing Systems (CHI EA ’22). Association for Computing Machinery, New York, NY,
+USA, 1–7. https://doi.org/10.1145/3491101.3519792
+[55] Nale Lehmann-Willenbrock, Steven G Rogelberg, Joseph A Allen, and John E Kello. 2017. The critical importance of meetings to leader and
+organizational success: Evidence-based insights and implications for key stakeholders. Organizational Dynamics 47, 1 (2017), 32.
+[56] Hannes Leroy, Claudia Buengeler, Marlies Veestraeten, Meir Shemla, and Inga J. Hoever. 2022. Fostering Team Creativity Through Team-Focused
+Inclusion: The Role of Leader Harvesting the Benefits of Diversity and Cultivating Value-In-Diversity Beliefs. Group & Organization Management
+47, 4 (Aug. 2022), 798–839. https://doi.org/10.1177/10596011211009683 Publisher: SAGE Publications Inc.
+[57] Q. Vera Liao, Matthew Davis, Werner Geyer, Michael Muller, and N. Sadat Shami. 2016. What Can You Do? Studying Social-Agent Orientation and
+Agent Proactive Interactions with an Agent for Employees. In Proceedings of the 2016 ACM Conference on Designing Interactive Systems (DIS ’16).
+Association for Computing Machinery, New York, NY, USA, 264–275. https://doi.org/10.1145/2901790.2901842
+[58] Glenn Littlepage, William Robison, and Kelly Reddington. 1997. Effects of Task Experience and Group Experience on Group Performance, Member
+Ability, and Recognition of Expertise. Organizational Behavior and Human Decision Processes 69, 2 (Feb. 1997), 133–147. https://doi.org/10.1006/
+obhd.1997.2677
+[59] Gale M. Lucas, Jonathan Gratch, Aisha King, and Louis-Philippe Morency. 2014. It’s only a computer: Virtual humans increase willingness to
+disclose. Computers in Human Behavior 37 (Aug. 2014), 94–100. https://doi.org/10.1016/j.chb.2014.04.043
+[60] Theresa M. Marteau, David Ogilvie, Martin Roland, Marc Suhrcke, and Michael P. Kelly. 2011. Judging nudging: can nudging improve population
+health? BMJ 342 (Jan. 2011), d228. https://doi.org/10.1136/bmj.d228 Publisher: British Medical Journal Publishing Group Section: Analysis.
+[61] Pietro Micheli, Sarah J. S. Wilner, Sabeen Hussain Bhatti, Matteo Mura, and Michael B. Beverland. 2019. Doing Design Thinking: Conceptual Review,
+Synthesis, and Research Agenda. Journal of Product Innovation Management 36, 2 (2019), 124–148. https://doi.org/10.1111/jpim.12466 _eprint:
+https://onlinelibrary.wiley.com/doi/pdf/10.1111/jpim.12466.
+[62] Robert Munro Monarch. 2021. Human-in-the-Loop Machine Learning: Active learning and annotation for human-centered AI. Simon and Schuster.
+[63] Eduardo Mosqueira-Rey, Elena Hernández-Pereira, David Alonso-Ríos, José Bobes-Bascarán, and Ángel Fernández-Leal. 2023. Human-in-the-loop
+machine learning: A state of the art. Artificial Intelligence Review 56, 4 (2023), 3005–3054.
+[64] Prasanth Murali, Javier Hernandez, Daniel McDuff, Kael Rowan, Jina Suh, and Mary Czerwinski. 2021. AffectiveSpotlight: Facilitating the
+Communication of Affective Responses from Audience Members during Online Presentations. In Proceedings of the 2021 CHI Conference on Human
+Factors in Computing Systems (CHI ’21). Association for Computing Machinery, New York, NY, USA, 1–13. https://doi.org/10.1145/3411764.3445235
+[65] Clifford Nass, Jonathan Steuer, and Ellen R. Tauber. 1994. Computers are social actors. In Proceedings of the SIGCHI conference on Human factors in
+computing systems celebrating interdependence - CHI ’94. ACM Press, Boston, Massachusetts, United States, 72–78. https://doi.org/10.1145/191666.
+191703
+[66] David T Nguyen and John Canny. 2007. Multiview: improving trust in group video conferencing through spatial faithfulness. In Proceedings of the
+SIGCHI conference on Human factors in computing systems. 1465–1474.
+[67] Gary M Olson and Judith S Olson. 2000. Distance matters. Human–computer interaction 15, 2-3 (2000), 139–178.
+[68] Marco Quiroz-Gutierrez. 2024. Google employees say AI meeting tool gives execs softball questions. https://fortune.com/2024/08/28/google-aitool-softball-questions-tgif-meetings/
+[69] Sarah Reeder, Lorelei Kelly, Bobak Kechavarzi, and Selma Sabanovic. 2010. Breakbot: a social motivator for the workplace. In Proceedings of
+the 8th ACM Conference on Designing Interactive Systems (DIS ’10). Association for Computing Machinery, New York, NY, USA, 61–64. https:
+//doi.org/10.1145/1858171.1858184
+[70] Rewatch.com. [n. d.]. Rewatch. https://rewatch.com/
+[71] Samiha Samrose, Daniel McDuff, Robert Sim, Jina Suh, Kael Rowan, Javier Hernandez, Sean Rintel, Kevin Moynihan, and Mary Czerwinski. 2021.
+MeetingCoach: An Intelligent Dashboard for Supporting Effective & Inclusive Meetings. In Proceedings of the 2021 CHI Conference on Human Factors
+in Computing Systems. ACM, Yokohama Japan, 1–13. https://doi.org/10.1145/3411764.3445615
+[72] Nils Christian Sauer and Simone Kauffeld. 2015. The ties of meeting leaders: A social network analysis. Psychology 6, 04 (2015), 415.
+[73] Albrecht Schmidt. 2020. Interactive Human Centered Artificial Intelligence: A Definition and Research Challenges. In Proceedings of the International
+Conference on Advanced Visual Interfaces (AVI ’20). Association for Computing Machinery, New York, NY, USA, 1–4. https://doi.org/10.1145/3399715.
+27
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+Mo Houtti, et al.
+
+3400873
+[74] Albrecht Schmidt and Thomas Herrmann. 2017. Intervention user interfaces: a new interaction paradigm for automated systems. Interactions 24, 5
+(Aug. 2017), 40–45. https://doi.org/10.1145/3121357
+[75] Christoph Schneider, Markus Weinmann, and Jan Vom Brocke. 2018. Digital nudging: guiding online user choices through interface design. Commun.
+ACM 61, 7 (June 2018), 67–73. https://doi.org/10.1145/3213765
+[76] Jessica Schroeder, Chelsey Wilkes, Kael Rowan, Arturo Toledo, Ann Paradiso, Mary Czerwinski, Gloria Mark, and Marsha M. Linehan. 2018. Pocket
+Skills: A Conversational Mobile Web App To Support Dialectical Behavioral Therapy. In Proceedings of the 2018 CHI Conference on Human Factors in
+Computing Systems (CHI ’18). Association for Computing Machinery, New York, NY, USA, 1–15. https://doi.org/10.1145/3173574.3173972
+[77] Vivien E Schuleigh, John M Malouff, Nicola S Schutte, and Natasha M Loi. 2019. ENHANCING MEETINGS: The Impact of Leader Behavior. Journal
+of Leadership Education 18, 3 (2019).
+[78] Vivien E Schuleigh, John M Malouff, Nicola S Schutte, and Natasha M Loi. 2021. Effects of Meeting Leader Training on Meeting Attendees. Journal
+of Leadership Education 20, 1 (2021).
+[79] Douglas Schuler and Aki Namioka. 1993. Participatory Design: Principles and Practices. CRC Press. Google-Books-ID: pWOEk6Sk4YkC.
+[80] James Shepperd, Wendi Malone, and Kate Sweeny. 2008. Exploring Causes of the Self-serving Bias. Social and Personality Psychology Compass 2, 2
+(2008), 895–908. https://doi.org/10.1111/j.1751-9004.2008.00078.x _eprint: https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1751-9004.2008.00078.x.
+[81] C. Estelle Smith, Bowen Yu, Anjali Srivastava, Aaron Halfaker, Loren Terveen, and Haiyi Zhu. 2020. Keeping Community in the Loop: Understanding
+Wikipedia Stakeholder Values for Machine Learning-Based Systems. In Proceedings of the 2020 CHI Conference on Human Factors in Computing
+Systems (CHI ’20). Association for Computing Machinery, New York, NY, USA, 1–14. https://doi.org/10.1145/3313831.3376783
+[82] Adam Stefanile. 2020. The transition from classroom to Zoom and how it has changed education. Journal of social science research 16, 7 (2020),
+33–40. https://doi.org/10.24297/jssr.v16i.8789
+[83] Douglas Stone and Sheila Heen. 2015. Thanks for the Feedback: The Science and Art of Receiving Feedback Well. Penguin. Google-Books-ID:
+N7gBDAAAQBAJ.
+[84] Kate Sukhanova. 2023. Zooming in: Latest Zoom Statistics & Trends for 2023. https://techreport.com/statistics/software-web/zoom-statistics-trends/
+[85] Barnabas Szaszi, Anna Palinkas, Bence Palfi, Aba Szollosi, and Balazs Aczel. 2018. A Systematic Scoping Review of the Choice Architecture Movement:
+Toward Understanding When and Why Nudges Work. Journal of Behavioral Decision Making 31, 3 (2018), 355–366. https://doi.org/10.1002/bdm.2035
+_eprint: https://onlinelibrary.wiley.com/doi/pdf/10.1002/bdm.2035.
+[86] Anna-Lisa Vollmer, Robin Read, Dries Trippas, and Tony Belpaeme. 2018. Children conform, adults resist: A robot group induced peer pressure
+on normative social conformity. Science Robotics 3, 21 (Aug. 2018), eaat7111. https://doi.org/10.1126/scirobotics.aat7111 Publisher: American
+Association for the Advancement of Science.
+[87] Nerys Williams. 2021. Working through COVID-19: ‘Zoom’ gloom and ‘Zoom’ fatigue. Occupational Medicine 71, 3 (April 2021), 164. https:
+//doi.org/10.1093/occmed/kqab041
+[88] Xingjiao Wu, Luwei Xiao, Yixuan Sun, Junhang Zhang, Tianlong Ma, and Liang He. 2022. A survey of human-in-the-loop for machine learning.
+Future Generation Computer Systems 135 (2022), 364–381.
+[89] Fabio Massimo Zanzotto. 2019. Human-in-the-loop artificial intelligence. Journal of Artificial Intelligence Research 64 (2019), 243–252.
+
+28
+
+Observe, Ask, Intervene
+
+A
+
+CHI ’25, April 26 - May 1, 2025, Yokohama, Japan
+
+APPENDIX
+
+Construct
+
+M (control)
+
+SD (control)
+
+M (treatment)
+
+SD (treatment)
+
+df
+
+t
+
+p
+
+Communication
+
+8.45
+
+3.37
+
+6.18
+
+2.96
+
+55.90
+
+2.89
+
+**0.005
+
+Discussion Quality
+
+17.24
+
+2.18
+
+17.10
+
+2.62
+
+65.11
+
+0.24
+
+0.81
+
+Status Effects
+
+7.83
+
+3.75
+
+6.05
+
+2.84
+
+50.19
+
+2.14
+
+*0.04
+
+Teamwork
+
+12.38
+
+1.86
+
+12.90
+
+1.79
+
+59.15
+
+-1.15
+
+0.25
+
+Efficiency
+
+7.69
+
+1.39
+
+8.92
+
+1.26
+
+57.09
+
+-3.76
+
+***0.0004
+
+Table S1. Same as Table 2, but with the modified Efficiency construct (using only questions E2 and E3) included. Welch’s two sample
+𝑡 -tests of user assessments on the five meeting quality constructs in Davison [25]. Participants who had the co-host present rated
+meetings better on all but one construct. 5-point Likert scale responses were summed within each construct to derive a corresponding
+value for each participant. Note that some of the constructs are worded positively while others are worded negatively [25, see A.1], so
+the “better” mean value for each row is indicated in bold.
+
+Construct
+
+M (control)
+
+SD (control)
+
+M (treatment)
+
+SD (treatment)
+
+df
+
+t
+
+p
+
+Communication
+
+8.45
+
+3.37
+
+5.71
+
+2.52
+
+41.22
+
+3.14
+
+**0.003
+
+Discussion Quality
+
+17.24
+
+2.18
+
+17.05
+
+2.30
+
+32.17
+
+0.26
+
+0.79
+
+Status Effects
+
+7.83
+
+3.75
+
+5.47
+
+1.62
+
+41.37
+
+2.94
+
+**0.005
+
+Teamwork
+
+12.38
+
+1.86
+
+13.35
+
+1.58
+
+38.18
+
+-1.89
+
+0.07
+
+Efficiency
+
+7.69
+
+1.39
+
+9.06
+
+1.03
+
+41.46
+
+-3.81
+
+***0.0005
+
+Table S2. Same as Table 2, but with the modified Efficiency construct (using only questions E2 and E3) included and excluding
+treatment groups where the virtual co-host intervened. Welch’s two sample 𝑡 -tests of user assessments on the five meeting quality
+constructs in Davison [25]. Participants who had the co-host present rated meetings better on all but one construct, even if we
+only look at meetings where the co-host did not intervene. 5-point Likert scale responses were summed within each construct to
+derive a corresponding value for each participant. Note that some of the constructs are worded positively while others are worded
+negatively [25, see A.1], so the “better” mean value for each row is indicated in bold.
+
+Received 12 September 2024; revised 10 December 2024; accepted 16 January 2025
+
+29
+
+

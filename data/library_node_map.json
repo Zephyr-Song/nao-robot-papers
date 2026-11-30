@@ -1,0 +1,20 @@
+{
+  "folder_id": "BPCrQOQ8l0tPiZLsIQdmK2",
+  "folder_url": "https://www.workbuddy.cn/space/d/BPCrQOQ8l0tPiZLsIQdmK2",
+  "space_id": "YOHPpegO1Wr6UA4qIPPOL0",
+  "note": "Map from analysis markdown file to existing library doc nodeId. Use create_doc.py --confirm-overwrite to update in place.",
+  "nodes": {
+    "00-synthesis-matrix.md": "THNfPa71pRDaxShYZSKhlE",
+    "01-pelikan2016-whythatnao.md": "Parhs6mR07mu0vFBwnqFqb",
+    "02-houtti2025-observeaskintervene.md": "me6zcA3jN4Wx1OU2wVqc6t",
+    "03-agarwal2024-whatsapp.md": "2vjVkQae0xx6rSghFT5Q92",
+    "04-strohkorbsebo2020-robotsgroups.md": "tlVKvAY5mifIgEoijVYRqO",
+    "05-jin2026-touch.md": "8HVgWpbkyp6jp9kJrhk6lc",
+    "06-zhou2026-chatmuse.md": "2MXhfh5CbCcF0ybzK7SIza",
+    "07-guo2026-mirrorbot.md": "DO5ALUsm1dvCOB4XciNUxS",
+    "08-leong2024-dittos.md": "H1y7UuXFIkL54zOwmOOPTF",
+    "09-michaelis2022-embodied.md": "XEOwds1ZI9Ne2sjfRA7zWI",
+    "10-kim2026-affective.md": "QzvNpofcu86aHbymM5rQmC"
+  },
+  "overview_web_node": "BBFH9KnX5AzkxUnm3vJEhk"
+}
