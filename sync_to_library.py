@@ -23,6 +23,7 @@ def main():
             continue
         cmd = [
             sys.executable, str(CREATE_DOC),
+            "--space-id", MAP["space_id"],
             "--node-block-id", node_id,
             "--confirm-overwrite",
             "--content-file", str(src),
